@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工艺珍品 - 喀什漫游</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">喀什漫游</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="impression.html">印象喀什</a></li>
+                <li><a href="products.html">工艺珍品</a></li>
+                <li><a href="profile.html">我的喀什</a></li>
+            </ul>
+            <div class="auth-links">
+                <button class="btn btn-outline" onclick="openModal('login')">登录</button>
+                <button class="btn btn-primary" onclick="openModal('register')">注册</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="products-page">
+            <div class="page-header">
+                <h1>工艺珍品</h1>
+                <p>精选喀什传统手工艺品</p>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card" onclick="location.href='detail.html?category=product&item=1'">
+                    <div class="product-image">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Yingjisha%20knife%20handcrafted%20ornamental&image_size=landscape_4_3" alt="英吉沙小刀">
+                    </div>
+                    <div class="product-info">
+                        <h3>英吉沙小刀</h3>
+                        <p>工艺精湛，锋利耐用</p>
+                        <div class="product-price">¥688</div>
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); openConsult('英吉沙小刀')">咨询购买</button>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="location.href='detail.html?category=product&item=2'">
+                    <div class="product-image">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20carpet%20handwoven%20silk&image_size=landscape_4_3" alt="手工地毯">
+                    </div>
+                    <div class="product-info">
+                        <h3>手工羊毛地毯</h3>
+                        <p>精美编织，图案独特</p>
+                        <div class="product-price">¥2,888</div>
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); openConsult('手工羊毛地毯')">咨询购买</button>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="location.href='detail.html?category=product&item=3'">
+                    <div class="product-image">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Adras%20silk%20scarf%20colorful&image_size=landscape_4_3" alt="艾德莱斯丝巾">
+                    </div>
+                    <div class="product-info">
+                        <h3>艾德莱斯丝巾</h3>
+                        <p>传统工艺，绚丽色彩</p>
+                        <div class="product-price">¥388</div>
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); openConsult('艾德莱斯丝巾')">咨询购买</button>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="location.href='detail.html?category=product&item=4'">
+                    <div class="product-image">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20pottery%20vase%20traditional&image_size=landscape_4_3" alt="土陶花瓶">
+                    </div>
+                    <div class="product-info">
+                        <h3>土陶花瓶</h3>
+                        <p>手工拉坯，独特釉色</p>
+                        <div class="product-price">¥488</div>
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); openConsult('土陶花瓶')">咨询购买</button>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="location.href='detail.html?category=product&item=5'">
+                    <div class="product-image">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dutar%20instrument%20handmade&image_size=landscape_4_3" alt="都塔尔">
+                    </div>
+                    <div class="product-info">
+                        <h3>都塔尔</h3>
+                        <p>传统弦乐器，音色悠扬</p>
+                        <div class="product-price">¥1,288</div>
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); openConsult('都塔尔')">咨询购买</button>
+                    </div>
+                </div>
+
+                <div class="product-card" onclick="location.href='detail.html?category=product&item=6'">
+                    <div class="product-image">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20jewelry%20silver%20traditional&image_size=landscape_4_3" alt="民族银饰">
+                    </div>
+                    <div class="product-info">
+                        <h3>民族银饰</h3>
+                        <p>手工打造，精美绝伦</p>
+                        <div class="product-price">¥888</div>
+                        <button class="btn btn-primary" onclick="event.stopPropagation(); openConsult('民族银饰')">咨询购买</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>喀什漫游</h3>
+                <p>探索丝路文化，感受喀什魅力</p>
+            </div>
+            <div class="footer-section">
+                <h4>快速导航</h4>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="impression.html">印象喀什</a></li>
+                    <li><a href="products.html">工艺珍品</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>联系我们</h4>
+                <p>电话：400-888-8888</p>
+                <p>邮箱：info@kashgar.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 喀什漫游 版权所有</p>
+        </div>
+    </footer>
+
+    <!-- 登录模态框 -->
+    <div id="modal-login" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-login')">×</span>
+            <div class="modal-header">
+                <h2>登录</h2>
+            </div>
+            <form class="modal-form" id="login-form">
+                <div class="form-group">
+                    <label>邮箱</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">登录</button>
+                <p class="form-link">还没有账号？<a href="#" onclick="openModal('register')">立即注册</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- 注册模态框 -->
+    <div id="modal-register" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-register')">×</span>
+            <div class="modal-header">
+                <h2>注册</h2>
+            </div>
+            <form class="modal-form" id="register-form">
+                <div class="form-group">
+                    <label>昵称</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                <div class="form-group">
+                    <label>邮箱</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">注册</button>
+                <p class="form-link">已有账号？<a href="#" onclick="openModal('login')">立即登录</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- 咨询模态框 -->
+    <div id="modal-consult" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-consult')">×</span>
+            <div class="modal-header">
+                <h2>咨询购买</h2>
+            </div>
+            <form class="modal-form" id="consult-form">
+                <div class="form-group">
+                    <label>商品名称</label>
+                    <input type="text" id="consult-product" readonly>
+                </div>
+                <div class="form-group">
+                    <label>您的姓名</label>
+                    <input type="text" id="consult-name" required>
+                </div>
+                <div class="form-group">
+                    <label>联系电话</label>
+                    <input type="tel" id="consult-phone" required>
+                </div>
+                <div class="form-group">
+                    <label>咨询内容</label>
+                    <textarea id="consult-message" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">提交咨询</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModal(modalType) {
+            document.getElementById(`modal-${modalType}`).style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function openConsult(productName) {
+            document.getElementById('consult-product').value = productName;
+            openModal('consult');
+        }
+
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal(modal.id);
+                }
+            });
+        });
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            closeModal('modal-login');
+            alert('登录成功！');
+        });
+
+        document.getElementById('register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            closeModal('modal-register');
+            alert('注册成功！请登录');
+            openModal('login');
+        });
+
+        document.getElementById('consult-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            closeModal('modal-consult');
+            alert('咨询已提交，我们会尽快与您联系！');
+        });
+    </script>
+</body>
+</html>

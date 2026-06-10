@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>喀什漫游 | 丝路明珠·故事西域</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FFF9F0;
+            --mint: #9BDEAC;
+            --pink: #FFB7B2;
+            --apricot: #F4A261;
+            --yellow: #FFD966;
+            --dark: #2C2A29;
+            --gray: #6B6663;
+            --light-gray: #E8E4E0;
+            --shadow-sm: 0 12px 28px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.02);
+            --shadow-hover: 0 24px 40px rgba(0,0,0,0.1);
+            --radius-card: 28px;
+            --radius-button: 40px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--dark);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Noto Serif SC', serif;
+        }
+
+        .navbar {
+            background: rgba(255,249,240,0.95);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(244,162,97,0.2);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #B4653A;
+            letter-spacing: 2px;
+        }
+        .logo span {
+            color: var(--mint);
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--dark);
+            transition: all 0.2s;
+            padding: 8px 16px;
+            border-radius: var(--radius-button);
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #B4653A;
+            background: rgba(244,162,97,0.15);
+        }
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+        }
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: var(--radius-button);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: var(--apricot);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #e7904e;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--dark);
+            border: 1px solid var(--apricot);
+        }
+        .btn-secondary:hover {
+            background: rgba(244,162,97,0.1);
+        }
+
+        main {
+            min-height: 70vh;
+        }
+
+        .hero {
+            position: relative;
+            height: 70vh;
+            min-height: 500px;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(0deg, rgba(44,42,41,0.6), rgba(255,249,240,0.3));
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 24px;
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .hero-content p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+        }
+
+        .map-section {
+            padding: 4rem 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 2rem;
+            color: #A45D2E;
+            border-left: 6px solid var(--mint);
+            padding-left: 20px;
+            margin-bottom: 2rem;
+        }
+        .section-title i {
+            margin-right: 12px;
+            color: var(--apricot);
+        }
+        .map-container {
+            position: relative;
+            height: 600px;
+            background: linear-gradient(135deg, var(--cream), #FAF0E6);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        .map-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.9;
+        }
+        .hotspot {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: var(--pink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(255,183,178,0.5);
+        }
+        .hotspot:hover {
+            transform: scale(1.3);
+            background: var(--apricot);
+        }
+        .hotspot::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+        }
+        .hotspot-label {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(44,42,41,0.85);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+        .hotspot:hover .hotspot-label {
+            opacity: 1;
+        }
+        .hotspot-card {
+            position: absolute;
+            background: white;
+            border-radius: var(--radius-card);
+            padding: 1.5rem;
+            width: 320px;
+            box-shadow: var(--shadow-hover);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 100;
+        }
+        .hotspot-card.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .hotspot-card-img {
+            width: 100%;
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        .hotspot-card h4 {
+            color: #A45D2E;
+            margin-bottom: 8px;
+        }
+        .hotspot-card p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        .hotspot-card .btn {
+            width: 100%;
+            background: var(--mint);
+            color: white;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .card {
+            background: white;
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            transition: all 0.25s ease;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+        .card-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            background-color: #F5E6D3;
+        }
+        .card-content {
+            padding: 1.2rem;
+        }
+        .card-title {
+            font-size: 1.25rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        .card-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            background: rgba(155,222,172,0.3);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: #4A7C59;
+        }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #F5E6D3;
+        }
+        .card-footer .btn {
+            padding: 6px 16px;
+            font-size: 0.85rem;
+            background: var(--apricot);
+            color: white;
+        }
+        .card-footer .price {
+            font-weight: 600;
+            color: #B4653A;
+        }
+
+        .category-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        .category-layout {
+            display: flex;
+            gap: 2rem;
+        }
+        .category-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background: white;
+            border-radius: var(--radius-card);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+        .category-sidebar h3 {
+            color: #A45D2E;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--mint);
+        }
+        .sidebar-links {
+            list-style: none;
+        }
+        .sidebar-links li {
+            margin-bottom: 8px;
+        }
+        .sidebar-links a {
+            display: block;
+            padding: 10px 16px;
+            text-decoration: none;
+            color: var(--dark);
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+        .sidebar-links a:hover, .sidebar-links a.active {
+            background: rgba(155,222,172,0.3);
+            color: #4A7C59;
+        }
+        .category-content {
+            flex: 1;
+        }
+        .category-header {
+            margin-bottom: 2rem;
+        }
+        .category-header h2 {
+            font-size: 2rem;
+            color: #A45D2E;
+            margin-bottom: 0.5rem;
+        }
+        .category-header p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .detail-page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        .detail-carousel {
+            position: relative;
+            height: 450px;
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        .detail-slides {
+            display: flex;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+        .detail-slide {
+            min-width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        .detail-carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.8);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            z-index: 10;
+            transition: all 0.2s;
+        }
+        .detail-carousel-btn:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+        .detail-carousel-btn.prev { left: 20px; }
+        .detail-carousel-btn.next { right: 20px; }
+        .carousel-indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.5);
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.9rem;
+        }
+        .detail-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        .detail-title h1 {
+            font-size: 2.5rem;
+            color: #A45D2E;
+        }
+        .favorite-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #DDD;
+            transition: color 0.2s;
+        }
+        .favorite-btn:hover, .favorite-btn.active {
+            color: #FF6B6B;
+        }
+        .detail-tags {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 2rem;
+        }
+        .detail-tag {
+            background: rgba(155,222,172,0.3);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #4A7C59;
+        }
+        .detail-content {
+            background: white;
+            border-radius: var(--radius-card);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+        }
+        .detail-content h3 {
+            color: #A45D2E;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        .detail-content p {
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        .detail-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .detail-content li {
+            padding: 8px 0;
+            border-bottom: 1px solid #F5E6D3;
+            color: var(--gray);
+        }
+        .detail-content li:last-child {
+            border-bottom: none;
+        }
+
+        .related-section {
+            margin-top: 2rem;
+        }
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .related-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .related-card:hover {
+            transform: translateY(-4px);
+        }
+        .related-card-img {
+            height: 150px;
+            background-size: cover;
+            background-position: center;
+        }
+        .related-card-title {
+            padding: 1rem;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        .footer {
+            background: var(--dark);
+            color: var(--light-gray);
+            padding: 3rem 24px;
+            margin-top: 4rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .footer-section h4 {
+            color: var(--apricot);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        .footer-section p {
+            line-height: 1.6;
+            color: #A8A4A0;
+        }
+        .footer-links {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-links a {
+            color: #A8A4A0;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover {
+            color: var(--apricot);
+        }
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .social-icons a:hover {
+            background: var(--apricot);
+            transform: translateY(-2px);
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #8A8682;
+            font-size: 0.9rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-card);
+            padding: 2rem;
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+        }
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+        .modal-content h3 {
+            color: #A45D2E;
+            margin-bottom: 1.5rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #E8E4E0;
+            border-radius: 12px;
+            font-family: inherit;
+        }
+        .form-group textarea {
+            min-height: 100px;
+        }
+        .modal-content .btn {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .profile-page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        .profile-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #E8E4E0;
+        }
+        .profile-tab {
+            padding: 12px 24px;
+            background: none;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            color: var(--gray);
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        .profile-tab.active {
+            color: #A45D2E;
+            border-bottom-color: var(--apricot);
+        }
+        .profile-content {
+            background: white;
+            border-radius: var(--radius-card);
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        .profile-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #F5E6D3;
+        }
+        .profile-item:last-child {
+            border-bottom: none;
+        }
+        .profile-item-info {
+            flex: 1;
+        }
+        .profile-item-title {
+            font-weight: 500;
+            color: var(--dark);
+        }
+        .profile-item-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        .profile-item .btn {
+            padding: 6px 16px;
+            font-size: 0.85rem;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--gray);
+        }
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #DDD;
+        }
+
+        .admin-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .admin-header h2 {
+            color: #A45D2E;
+        }
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .admin-stat {
+            background: white;
+            border-radius: var(--radius-card);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+        .admin-stat-value {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #A45D2E;
+        }
+        .admin-stat-label {
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+        .admin-table {
+            background: white;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+        .admin-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .admin-table th, .admin-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #F5E6D3;
+        }
+        .admin-table th {
+            background: rgba(155,222,172,0.2);
+            color: #4A7C59;
+        }
+        .admin-table tr:hover {
+            background: rgba(244,162,97,0.05);
+        }
+        .admin-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .admin-actions button {
+            padding: 4px 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .btn-edit {
+            background: var(--mint);
+            color: white;
+        }
+        .btn-delete {
+            background: #FF6B6B;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            .map-container {
+                height: 400px;
+            }
+            .hotspot-card {
+                width: calc(100% - 48px);
+                left: 24px !important;
+                right: 24px !important;
+            }
+            .category-layout {
+                flex-direction: column;
+            }
+            .category-sidebar {
+                position: static;
+            }
+            .detail-carousel {
+                height: 280px;
+            }
+            .detail-title h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">喀什<span>漫游</span></a>
+            <div class="nav-links">
+                <a href="index.html" class="active">首页</a>
+                <a href="impression.html">印象喀什</a>
+                <a href="products.html">工艺珍品</a>
+                <a href="profile.html">我的喀什</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-secondary" onclick="window.location.href='profile.html'">登录</button>
+                <button class="btn btn-primary" onclick="window.location.href='profile.html'">注册</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div id="page-home" class="page active">
+            <section class="hero">
+                <div class="hero-bg" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20ancient%20city%20silk%20road%20panoramic%20sunset%20landscape&image_size=landscape_16_9')"></div>
+                <div class="hero-content">
+                    <h1>丝路明珠 · 喀什漫游</h1>
+                    <p>探索千年西域文明，感受多元文化交融之美</p>
+                </div>
+            </section>
+
+            <section class="map-section" id="map-section">
+                <h2 class="section-title"><i class="fas fa-map"></i>手绘故事地图</h2>
+                <div class="map-container">
+                    <div class="map-bg" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20city%20hand%20drawn%20map%20illustration%20silk%20road%20style%20vintage&image_size=landscape_16_9')"></div>
+                    
+                    <div class="hotspot" style="top: 25%; left: 35%;" onclick="navigateToDetail('architecture', 'kashgar-old')">
+                        <span class="hotspot-label">喀什老城</span>
+                    </div>
+                    <div class="hotspot" style="top: 40%; left: 55%;" onclick="navigateToDetail('architecture', 'mosque-1')">
+                        <span class="hotspot-label">艾提尕尔清真寺</span>
+                    </div>
+                    <div class="hotspot" style="top: 60%; left: 45%;" onclick="navigateToDetail('architecture', 'bazaar-1')">
+                        <span class="hotspot-label">大巴扎</span>
+                    </div>
+                    <div class="hotspot" style="top: 35%; left: 70%;" onclick="navigateToDetail('heritage', 'craft-1')">
+                        <span class="hotspot-label">非遗手工艺村</span>
+                    </div>
+                    <div class="hotspot" style="top: 75%; left: 30%;" onclick="navigateToDetail('food', 'samsa')">
+                        <span class="hotspot-label">美食街</span>
+                    </div>
+                    <div class="hotspot" style="top: 20%; left: 50%;" onclick="navigateToDetail('costume', 'adras-1')">
+                        <span class="hotspot-label">艾德莱斯工坊</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="container" style="margin-top: 4rem; padding: 2rem;">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <div style="display: inline-block; padding: 0.5rem 1.5rem; background: linear-gradient(135deg, rgba(244,162,97,0.15), rgba(155,222,172,0.15)); border-radius: 25px; margin-bottom: 1.5rem;">
+                        <span style="color: #A45D2E; font-weight: 500; font-size: 0.95rem;">文化瑰宝</span>
+                    </div>
+                    <h2 style="font-size: 2rem; font-weight: 600; color: #333; margin-bottom: 1rem;">
+                        <i class="fas fa-star" style="color: #F4A261; margin-right: 0.75rem;"></i>文化精华推荐
+                    </h2>
+                    <p style="color: #666; font-size: 1rem; max-width: 600px; margin: 0 auto;">
+                        精选喀什最具代表性的文化符号，感受丝路文明的独特魅力
+                    </p>
+                    <div style="width: 60px; height: 3px; background: linear-gradient(90deg, #F4A261, #9BDEAC); margin: 1.5rem auto 0;"></div>
+                </div>
+                
+                <div class="grid-cards">
+                    <div class="card" onclick="navigateToDetail('architecture', 'res-1')">
+                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20wooden%20house%20Kashgar%20residential%20architecture&image_size=landscape_4_3')"></div>
+                        <div class="card-content">
+                            <div class="card-tags">
+                                <span class="tag">建筑</span>
+                                <span class="tag">民居</span>
+                            </div>
+                            <h3 class="card-title">木结构密肋式平房</h3>
+                            <p class="card-desc">喀什传统民居的代表，木柱、密肋梁与土坯墙的完美结合</p>
+                            <div class="card-footer">
+                                <button class="btn" style="width: 100%;" onclick="navigateToDetail('architecture', 'res-1')">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card" onclick="navigateToDetail('costume', 'silk-1')">
+                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Ikat%20silk%20fabric%20colorful%20patterns&image_size=landscape_4_3')"></div>
+                        <div class="card-content">
+                            <div class="card-tags">
+                                <span class="tag">服饰</span>
+                                <span class="tag">工艺</span>
+                            </div>
+                            <h3 class="card-title">艾德莱斯扎染工艺</h3>
+                            <p class="card-desc">独特的经纱扎结、分层染色技艺，形成自然色晕</p>
+                            <div class="card-footer">
+                                <button class="btn" style="width: 100%;" onclick="navigateToDetail('costume', 'silk-1')">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card" onclick="navigateToDetail('instrument', 'dutar')">
+                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Dutar%20traditional%20Uighur%20musical%20instrument&image_size=landscape_4_3')"></div>
+                        <div class="card-content">
+                            <div class="card-tags">
+                                <span class="tag">乐器</span>
+                                <span class="tag">音乐</span>
+                            </div>
+                            <h3 class="card-title">都塔尔</h3>
+                            <p class="card-desc">维吾尔族最具代表性的弦乐器，音色深沉优美</p>
+                            <div class="card-footer">
+                                <button class="btn" style="width: 100%;" onclick="navigateToDetail('instrument', 'dutar')">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card" onclick="navigateToDetail('costume', 'tie-dye')">
+                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20tie%20dye%20fabric%20colorful%20patterns%20handmade&image_size=landscape_4_3')"></div>
+                        <div class="card-content">
+                            <div class="card-tags">
+                                <span class="tag">工艺</span>
+                                <span class="tag">传统</span>
+                            </div>
+                            <h3 class="card-title">扎染工艺</h3>
+                            <p class="card-desc">手工扎结染色，色彩斑斓，彰显民族艺术魅力</p>
+                            <div class="card-footer">
+                                <button class="btn" style="width: 100%;" onclick="navigateToDetail('costume', 'tie-dye')">查看详情</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="page-impression" class="page">
+            <div class="container" style="margin-top: 4rem;">
+                <div class="story-card" style="background: linear-gradient(135deg, var(--cream), #FAF0E6); border-radius: 28px; padding: 2rem; margin-bottom: 2rem;">
+                    <h3 style="color: #A45D2E; margin-bottom: 1rem;">城市总览</h3>
+                    <p style="line-height: 1.8; color: var(--gray);">喀什位于新疆西南部，是古丝绸之路北、中、南三条线路的交汇点，素有"丝路明珠"之称。这座城市历史悠久，文化灿烂，是东西方文明交流融合的重要枢纽。这里聚居着维吾尔、汉、回、哈萨克等多个民族，形成了独特的多元文化景观。</p>
+                </div>
+
+                <div class="story-card" style="background: linear-gradient(135deg, var(--cream), #FAF0E6); border-radius: 28px; padding: 2rem; margin-bottom: 2rem;">
+                    <h3 style="color: #A45D2E; margin-bottom: 2rem; text-align: center;">历史沿革</h3>
+                    <div class="story-timeline" style="display: flex; justify-content: space-between; align-items: center; position: relative; padding: 1rem 0;">
+                        <div style="content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); right: 0; height: 3px; background: linear-gradient(90deg, var(--mint), var(--apricot)); border-radius: 2px;"></div>
+                        <div style="flex: 1; text-align: center; position: relative; z-index: 1;">
+                            <div style="width: 20px; height: 20px; background: white; border: 3px solid var(--mint); border-radius: 50%; margin: 0 auto 1rem;"></div>
+                            <div style="font-family: 'Noto Serif SC', serif; color: #A45D2E; margin-bottom: 0.3rem; font-size: 0.9rem;">公元前60年</div>
+                            <div style="font-weight: 600; margin-bottom: 0.3rem; font-size: 0.9rem;">西域都护府设立</div>
+                            <div style="color: var(--gray); font-size: 0.75rem; line-height: 1.4;">西汉在乌垒城设立西域都护府，喀什正式纳入中原王朝版图</div>
+                        </div>
+                        <div style="flex: 1; text-align: center; position: relative; z-index: 1;">
+                            <div style="width: 20px; height: 20px; background: white; border: 3px solid var(--mint); border-radius: 50%; margin: 0 auto 1rem;"></div>
+                            <div style="font-family: 'Noto Serif SC', serif; color: #A45D2E; margin-bottom: 0.3rem; font-size: 0.9rem;">公元74年</div>
+                            <div style="font-weight: 600; margin-bottom: 0.3rem; font-size: 0.9rem;">班超驻守疏勒</div>
+                            <div style="color: var(--gray); font-size: 0.75rem; line-height: 1.4;">班超以疏勒（今喀什）为基地，平定西域诸国</div>
+                        </div>
+                        <div style="flex: 1; text-align: center; position: relative; z-index: 1;">
+                            <div style="width: 20px; height: 20px; background: white; border: 3px solid var(--mint); border-radius: 50%; margin: 0 auto 1rem;"></div>
+                            <div style="font-family: 'Noto Serif SC', serif; color: #A45D2E; margin-bottom: 0.3rem; font-size: 0.9rem;">公元9世纪</div>
+                            <div style="font-weight: 600; margin-bottom: 0.3rem; font-size: 0.9rem;">喀喇汗王朝建立</div>
+                            <div style="color: var(--gray); font-size: 0.75rem; line-height: 1.4;">伊斯兰教传入喀什，喀喇汗王朝以喀什噶尔为首都</div>
+                        </div>
+                        <div style="flex: 1; text-align: center; position: relative; z-index: 1;">
+                            <div style="width: 20px; height: 20px; background: white; border: 3px solid var(--apricot); border-radius: 50%; margin: 0 auto 1rem;"></div>
+                            <div style="font-family: 'Noto Serif SC', serif; color: #A45D2E; margin-bottom: 0.3rem; font-size: 0.9rem;">1954年</div>
+                            <div style="font-weight: 600; margin-bottom: 0.3rem; font-size: 0.9rem;">喀什专区成立</div>
+                            <div style="color: var(--gray); font-size: 0.75rem; line-height: 1.4;">新中国成立后，喀什专区正式设立</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-card" style="background: linear-gradient(135deg, var(--cream), #FAF0E6); border-radius: 28px; padding: 2rem; margin-bottom: 2rem;">
+                    <h3 style="color: #A45D2E; margin-bottom: 1rem;">自然崇拜文化</h3>
+                    <p style="line-height: 1.8; color: var(--gray); margin-bottom: 1rem;">在《乌古斯可汗的传说》中，古代维吾尔人崇拜太阳、月亮、星星、天、海、山等自然元素。卜古可汗被认为是神树所生，体现了对自然力量的敬畏与崇拜。</p>
+                    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-top: 1.5rem;">
+                        <div style="text-align: center; padding: 1rem; background: rgba(155,222,172,0.2); border-radius: 12px;">
+                            <div style="font-size: 2rem; font-weight: 600; color: #4A90A4; margin-bottom: 0.5rem;">蓝</div>
+                            <div style="font-size: 0.85rem; color: var(--gray);">天空</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: rgba(255,217,102,0.2); border-radius: 12px;">
+                            <div style="font-size: 2rem; font-weight: 600; color: #E7B800; margin-bottom: 0.5rem;">黄</div>
+                            <div style="font-size: 0.85rem; color: var(--gray);">太阳/大地</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: rgba(155,222,172,0.2); border-radius: 12px;">
+                            <div style="font-size: 2rem; font-weight: 600; color: #4A7C59; margin-bottom: 0.5rem;">绿</div>
+                            <div style="font-size: 0.85rem; color: var(--gray);">绿洲/生命</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: rgba(255,183,178,0.2); border-radius: 12px;">
+                            <div style="font-size: 2rem; font-weight: 600; color: #E74C3C; margin-bottom: 0.5rem;">红</div>
+                            <div style="font-size: 0.85rem; color: var(--gray);">火/热情</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: rgba(200,200,200,0.2); border-radius: 12px;">
+                            <div style="font-size: 2rem; font-weight: 600; color: #6B6663; margin-bottom: 0.5rem;">白</div>
+                            <div style="font-size: 0.85rem; color: var(--gray);">纯洁</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="story-card" style="background: linear-gradient(135deg, var(--cream), #FAF0E6); border-radius: 28px; padding: 2rem;">
+                    <h3 style="color: #A45D2E; margin-bottom: 1rem;">多元文化融合</h3>
+                    <p style="line-height: 1.8; color: var(--gray);">喀什是多民族聚居的城市，汉、回、维吾尔、哈萨克等民族在这里和谐共处。伊斯兰文化、中原文化、波斯文化、希腊文化在此交融碰撞，形成了独特的文化景观。希腊几何学与伊斯兰艺术的结合，创造出精美的几何纹样装饰；中原建筑技术与西域建筑风格的融合，形成了独特的喀什民居特色。</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-architecture" class="page">
+            <div class="category-section">
+                <div class="category-layout">
+                    <div class="category-sidebar">
+                        <h3>建筑分类</h3>
+                        <ul class="sidebar-links">
+                            <li><a href="#" class="active" onclick="showSubcategory('residential')">民居建筑</a></li>
+                            <li><a href="#" onclick="showSubcategory('mosque')">清真寺建筑</a></li>
+                            <li><a href="#" onclick="showSubcategory('bazaar')">大巴扎与公共建筑</a></li>
+                        </ul>
+                    </div>
+                    <div class="category-content">
+                        <div id="sub-residential" class="subcategory active">
+                            <div class="category-header">
+                                <h2>民居建筑</h2>
+                                <p>喀什民居以木结构密肋式平房为主，融合了中原建筑技术与西域建筑特色，注重抗震保温，装饰以几何纹样为主，体现了自然崇拜与地域气候的和谐统一。</p>
+                            </div>
+                            <div class="grid-cards">
+                                <div class="card" onclick="navigateToDetail('architecture', 'res-1')">
+                                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20wooden%20house%20Kashgar%20residential%20architecture&image_size=landscape_4_3')"></div>
+                                        <div class="card-content">
+                                            <h3 class="card-title">木结构密肋式平房</h3>
+                                            <p class="card-desc">喀什传统民居的代表，木柱、密肋梁与土坯墙的完美结合</p>
+                                            <div class="card-tags">
+                                                <span class="tag">建筑</span>
+                                                <span class="tag">民居</span>
+                                            </div>
+                                            <div class="card-footer">
+                                                <button class="btn" onclick="navigateToDetail('architecture', 'res-1')">查看详情</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card" onclick="navigateToDetail('architecture', 'res-2')">
+                                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20old%20town%20narrow%20streets%20traditional%20houses&image_size=landscape_4_3')"></div>
+                                        <div class="card-content">
+                                            <h3 class="card-title">高台民居</h3>
+                                            <p class="card-desc">依坡而建，层叠向上，形成独特的立体街巷景观</p>
+                                            <div class="card-tags">
+                                                <span class="tag">特色</span>
+                                                <span class="tag">景观</span>
+                                            </div>
+                                            <div class="card-footer">
+                                                <button class="btn" onclick="navigateToDetail('architecture', 'res-2')">查看详情</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="card" onclick="navigateToDetail('architecture', 'res-4')">
+                                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20glass%20mosaic%20tile%20art%20decoration%20colorful%20traditional&image_size=landscape_4_3')"></div>
+                                        <div class="card-content">
+                                            <h3 class="card-title">玻璃拼贴装饰</h3>
+                                            <p class="card-desc">琉璃砖拼砌的连续几何图案，门墙装饰繁复，形成美丽构图</p>
+                                            <div class="card-tags">
+                                                <span class="tag">装饰</span>
+                                                <span class="tag">工艺</span>
+                                            </div>
+                                            <div class="card-footer">
+                                                <button class="btn" onclick="navigateToDetail('architecture', 'res-4')">查看详情</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                            </div>
+                        </div>
+
+                        <div id="sub-mosque" class="subcategory">
+                            <div class="category-header">
+                                <h2>清真寺建筑</h2>
+                                <p>喀什的清真寺建筑融合了伊斯兰建筑风格与本地特色，以艾提尕尔清真寺为代表，展现了高超的建筑技艺和艺术水准。</p>
+                            </div>
+                            <div class="grid-cards">
+                                <div class="card" onclick="navigateToDetail('architecture', 'mosque-1')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Id%20Kah%20Mosque%20Kashgar%20exterior&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3 class="card-title">艾提尕尔清真寺</h3>
+                                        <p class="card-desc">新疆最大清真寺，多柱式大厅，穹窿顶，黄砖外墙</p>
+                                        <div class="card-tags">
+                                            <span class="tag">最大</span>
+                                            <span class="tag">地标</span>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('architecture', 'mosque-1')">查看详情</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card" onclick="navigateToDetail('architecture', 'mosque-2')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Islamic%20dome%20architecture%20blue%20sky&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3 class="card-title">穹窿顶结构</h3>
+                                        <p class="card-desc">伊斯兰建筑标志，象征天空与神圣，结构精巧</p>
+                                        <div class="card-tags">
+                                            <span class="tag">穹窿顶</span>
+                                            <span class="tag">伊斯兰</span>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('architecture', 'mosque-2')">查看详情</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card" onclick="navigateToDetail('architecture', 'mosque-3')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Islamic%20architecture%20style%20geometric%20patterns%20arabic%20calligraphy&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3 class="card-title">伊斯兰教风格</h3>
+                                        <p class="card-desc">以几何纹样、阿拉伯书法为特色，强调对称与韵律之美</p>
+                                        <div class="card-tags">
+                                            <span class="tag">风格</span>
+                                            <span class="tag">艺术</span>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('architecture', 'mosque-3')">查看详情</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="sub-bazaar" class="subcategory">
+                            <div class="category-header">
+                                <h2>大巴扎与公共建筑</h2>
+                                <p>喀什的公共建筑体现了商业与文化的融合，大巴扎作为中亚最大的国际贸易市场，展现了喀什作为丝路重镇的繁荣景象。</p>
+                            </div>
+                            <div class="grid-cards">
+                                <div class="card" onclick="navigateToDetail('architecture', 'bazaar-1')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20international%20bazaar%20interior&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3 class="card-title">中西亚国际大巴扎</h3>
+                                        <p class="card-desc">多柱式大厅，木雕装饰，中亚最大的国际贸易市场</p>
+                                        <div class="card-tags">
+                                            <span class="tag">市场</span>
+                                            <span class="tag">贸易</span>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('architecture', 'bazaar-1')">查看详情</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-costume" class="page">
+            <div class="category-section">
+                <div class="category-layout">
+                    <div class="category-sidebar">
+                        <h3>服饰分类</h3>
+                        <ul class="sidebar-links">
+                            <li><a href="#" class="active" onclick="showSubcategory('silk')">艾德莱斯丝绸</a></li>
+                            <li><a href="#" onclick="showSubcategory('pattern')">平面几何化装饰</a></li>
+                            <li><a href="#" onclick="showSubcategory('color')">色彩与构图</a></li>
+                        </ul>
+                    </div>
+                    <div class="category-content">
+                        <div id="sub-silk" class="subcategory active">
+                            <div class="category-header">
+                                <h2>艾德莱斯丝绸</h2>
+                                <p>艾德莱斯是维吾尔族传统丝绸制品，以独特的扎染工艺和绚丽的色彩著称，是喀什服饰文化的瑰宝。</p>
+                            </div>
+                            <div class="grid-cards">
+                                <div class="card" onclick="navigateToDetail('costume', 'silk-1')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Ikat%20silk%20dyeing%20process%20traditional&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3 class="card-title">扎染工艺</h3>
+                                        <p class="card-desc">经纱扎结、分层染色，形成自然色晕，独一无二</p>
+                                        <div class="card-tags">
+                                            <span class="tag">工艺</span>
+                                            <span class="tag">扎染</span>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('costume', 'silk-1')">查看详情</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card" onclick="navigateToDetail('costume', 'silk-2')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Ikat%20silk%20pattern%20design%20botanical&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3 class="card-title">纹样寓意</h3>
+                                        <p class="card-desc">树枝、树叶、蔓藤，象征生命与自然的延续</p>
+                                        <div class="card-tags">
+                                            <span class="tag">纹样</span>
+                                            <span class="tag">寓意</span>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('costume', 'silk-2')">查看详情</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card" onclick="navigateToDetail('costume', 'silk-3')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20Ikat%20silk%20fashion%20design&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3 class="card-title">现代应用</h3>
+                                        <p class="card-desc">连衣裙、丝巾、时装设计，传统与现代的融合</p>
+                                        <div class="card-tags">
+                                            <span class="tag">现代</span>
+                                            <span class="tag">设计</span>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('costume', 'silk-3')">查看详情</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="sub-pattern" class="subcategory">
+                            <div class="category-header">
+                                <h2>平面几何化装饰</h2>
+                                <p>喀什服饰装饰以几何纹样为主，融合了波斯、阿拉伯和本地文化元素，形成独特的视觉语言。</p>
+                            </div>
+                            <div class="grid-cards">
+                                <div class="card" onclick="navigateToDetail('costume', 'pattern-1')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=geometric%20pattern%20Islamic%20art%20design&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3 class="card-title">几何纹样</h3>
+                                        <p class="card-desc">四角、八瓣、多边形，严谨对称，数学之美</p>
+                                        <div class="card-tags">
+                                            <span class="tag">几何</span>
+                                            <span class="tag">对称</span>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('costume', 'pattern-1')">查看详情</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card" onclick="navigateToDetail('costume', 'pattern-2')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=botanical%20pattern%20geometric%20stylized&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3 class="card-title">植物纹样</h3>
+                                        <p class="card-desc">波斯菊、麦穗，经几何化处理，自然之美</p>
+                                        <div class="card-tags">
+                                            <span class="tag">植物</span>
+                                            <span class="tag">自然</span>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('costume', 'pattern-2')">查看详情</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card" onclick="navigateToDetail('costume', 'pattern-3')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Arabic%20calligraphy%20pattern%20art&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3 class="card-title">阿拉伯书法</h3>
+                                        <p class="card-desc">回纹、方字纹，文字与图形的完美结合</p>
+                                        <div class="card-tags">
+                                            <span class="tag">书法</span>
+                                            <span class="tag">文字</span>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('costume', 'pattern-3')">查看详情</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="sub-color" class="subcategory">
+                            <div class="category-header">
+                                <h2>色彩与构图逻辑</h2>
+                                <p>喀什服饰色彩鲜艳饱满，五色崇拜文化在服饰中得到充分体现，构图均衡和谐。</p>
+                            </div>
+                            <div class="grid-cards">
+                                <div class="card" onclick="navigateToDetail('costume', 'color-1')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=colorful%20Uyghur%20traditional%20clothing%20five%20colors%20blue%20yellow%20green%20red%20white&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3>五色崇拜</h3>
+                                        <p>蓝(天)、黄(太阳/大地)、绿(绿洲/生命)、红(火/热情)、白(纯洁)，五色在服饰中的运用体现了对自然的敬畏。</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <button class="btn" onclick="navigateToDetail('costume', 'color-1')">查看详情</button>
+                                    </div>
+                                </div>
+                                <div class="card" onclick="navigateToDetail('costume', 'color-2')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20traditional%20textile%20pattern%20floral%20design%20symmetric&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3>饱满构图</h3>
+                                        <p>植物枝条均匀分布，构图平衡饱满，体现了维吾尔族独特的审美观念。</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <button class="btn" onclick="navigateToDetail('costume', 'color-2')">查看详情</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-instrument" class="page">
+            <div class="category-section">
+                <div class="category-layout">
+                    <div class="category-sidebar">
+                        <h3>乐器分类</h3>
+                        <ul class="sidebar-links">
+                            <li><a href="#" class="active" onclick="showSubcategory('instrument', 'dutar')">都塔尔</a></li>
+                            <li><a href="#" onclick="showSubcategory('instrument', 'rawap')">热瓦甫</a></li>
+                            <li><a href="#" onclick="showSubcategory('instrument', 'daf')">达甫</a></li>
+                            <li><a href="#" onclick="showSubcategory('instrument', 'nagra')">纳格拉</a></li>
+                        </ul>
+                    </div>
+                    <div class="category-content">
+                        <div id="sub-dutar" class="subcategory active">
+                            <div class="category-header">
+                                <h2>都塔尔</h2>
+                                <p>都塔尔是维吾尔族最古老的弹拨乐器之一，琴身修长，音色深沉优美，常用于独奏、伴奏和合奏。</p>
+                            </div>
+                            <div class="grid-cards">
+                                <div class="card" onclick="navigateToDetail('instrument', 'dutar-1')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20dutar%20traditional%20string%20instrument%20wooden%20craftsmanship&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3>都塔尔构造</h3>
+                                        <p>琴身由整块桑木挖制而成，琴杆修长，共鸣箱呈葫芦形，音色圆润。</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <button class="btn" style="width: 100%;" onclick="navigateToDetail('instrument', 'dutar-1')">查看详情</button>
+                                    </div>
+                                </div>
+                                <div class="card" onclick="navigateToDetail('instrument', 'dutar-2')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20musician%20playing%20dutar%20traditional%20music%20performance&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3>演奏技法</h3>
+                                        <p>演奏时左手按弦，右手弹拨，技巧丰富，表现力强，可演奏多种风格的乐曲。</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <button class="btn" style="width: 100%;" onclick="navigateToDetail('instrument', 'dutar-2')">查看详情</button>
+                                    </div>
+                                </div>
+                                <div class="card" onclick="navigateToDetail('instrument', 'dutar-3')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dutar%20instrument%20exhibition%20display%20traditional%20Uyghur%20music&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3>都塔尔乐器展示</h3>
+                                        <p>展示不同年代、不同工艺的都塔尔乐器，体现维吾尔族传统乐器制作技艺的传承与发展。</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <button class="btn" style="width: 100%;" onclick="navigateToDetail('instrument', 'dutar-3')">查看详情</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="sub-rawap" class="subcategory">
+                            <div class="category-header">
+                                <h2>热瓦甫</h2>
+                                <p>热瓦甫是维吾尔族、乌孜别克族等民族喜爱的弹拨乐器，外形独特，音色明亮富有穿透力。</p>
+                            </div>
+                            <div class="grid-cards">
+                                <div class="card" onclick="navigateToDetail('instrument', 'rawap-1')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20rawap%20traditional%20lute%20instrument%20beautiful%20carving&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3>热瓦甫形制</h3>
+                                        <p>琴身呈半球形，琴杆上有多个品位，琴头雕刻精美，装饰华丽。</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <button class="btn" style="width: 100%;" onclick="navigateToDetail('instrument', 'rawap-1')">查看详情</button>
+                                    </div>
+                                </div>
+                                <div class="card" onclick="navigateToDetail('instrument', 'rawap-2')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20traditional%20music%20ensemble%20rawap%20player&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3>热瓦甫音乐</h3>
+                                        <p>常用于演奏热情奔放的乐曲，是维吾尔族民间音乐中不可或缺的乐器。</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <button class="btn" style="width: 100%;" onclick="navigateToDetail('instrument', 'rawap-2')">查看详情</button>
+                                    </div>
+                                </div>
+                                <div class="card" onclick="navigateToDetail('instrument', 'rawap-show')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=rawap%20instrument%20exhibition%20museum%20display&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3>热瓦普乐器展示</h3>
+                                        <p>展示不同年代、不同风格的热瓦普乐器，展现维吾尔族传统乐器制作工艺的精湛。</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <button class="btn" style="width: 100%;" onclick="navigateToDetail('instrument', 'rawap-show')">查看详情</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="sub-daf" class="subcategory">
+                            <div class="category-header">
+                                <h2>达甫</h2>
+                                <p>达甫即手鼓，是维吾尔族最常用的打击乐器，节奏明快，富有感染力。</p>
+                            </div>
+                            <div class="grid-cards">
+                                <div class="card" onclick="navigateToDetail('instrument', 'daf-1')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20daf%20hand%20drum%20traditional%20percussion%20instrument&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3>达甫构造</h3>
+                                        <p>圆形鼓面，框体木制，鼓面蒙羊皮或牛皮，边缘装饰精美。</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <button class="btn" style="width: 100%;" onclick="navigateToDetail('instrument', 'daf-1')">查看详情</button>
+                                    </div>
+                                </div>
+                                <div class="card" onclick="navigateToDetail('instrument', 'daf-2')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20dance%20performance%20daf%20drummer%20traditional%20festival&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3>达甫与舞蹈</h3>
+                                        <p>达甫是维吾尔族舞蹈的灵魂，鼓声激昂，配合优美的舞姿，展现民族风情。</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <button class="btn" style="width: 100%;" onclick="navigateToDetail('instrument', 'daf-2')">查看详情</button>
+                                    </div>
+                                </div>
+                                <div class="card" onclick="navigateToDetail('instrument', 'daf-show')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=daf%20hand%20drum%20exhibition%20museum%20display&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3>达甫乐器展示</h3>
+                                        <p>展示不同工艺、不同风格的达甫手鼓，体现维吾尔族传统制鼓技艺的精湛。</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <button class="btn" style="width: 100%;" onclick="navigateToDetail('instrument', 'daf-show')">查看详情</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="sub-nagra" class="subcategory">
+                            <div class="category-header">
+                                <h2>纳格拉</h2>
+                                <p>纳格拉是维吾尔族的铜鼓，常用于盛大庆典和婚礼，声音洪亮，气势磅礴。</p>
+                            </div>
+                            <div class="grid-cards">
+                                <div class="card" onclick="navigateToDetail('instrument', 'nagra-1')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20nagra%20copper%20drum%20traditional%20percussion%20instrument&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3>纳格拉形制</h3>
+                                        <p>成对使用的铜鼓，一粗一细，鼓声雄浑有力，震撼人心。</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <button class="btn" style="width: 100%;" onclick="navigateToDetail('instrument', 'nagra-1')">查看详情</button>
+                                    </div>
+                                </div>
+                                <div class="card" onclick="navigateToDetail('instrument', 'nagra-2')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20wedding%20celebration%20nagra%20drums%20festive&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3>纳格拉的应用</h3>
+                                        <p>在重大节日和喜庆场合，纳格拉鼓声宣告着欢乐与祝福。</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <button class="btn" style="width: 100%;" onclick="navigateToDetail('instrument', 'nagra-2')">查看详情</button>
+                                    </div>
+                                </div>
+                                <div class="card" onclick="navigateToDetail('instrument', 'nagra-show')">
+                                    <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=nagra%20copper%20drum%20exhibition%20museum%20display&image_size=landscape_4_3')"></div>
+                                    <div class="card-content">
+                                        <h3>纳格拉乐器展示</h3>
+                                        <p>展示不同年代、不同工艺的纳格拉铜鼓，展现维吾尔族传统制鼓技艺的精湛。</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <button class="btn" style="width: 100%;" onclick="navigateToDetail('instrument', 'nagra-show')">查看详情</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-food" class="page">
+            <div class="category-section">
+                <div class="category-layout">
+                    <div class="category-sidebar">
+                        <h3>美食分类</h3>
+                        <ul class="sidebar-links">
+                            <li><a href="#" class="active" onclick="showSubcategory('food', 'nang')">烤馕</a></li>
+                            <li><a href="#" onclick="showSubcategory('food', 'gangzirou')">缸子肉</a></li>
+                            <li><a href="#" onclick="showSubcategory('food', 'zhuafan')">羊肉抓饭</a></li>
+                            <li><a href="#" onclick="showSubcategory('food', 'more')">更多美食</a></li>
+                        </ul>
+                    </div>
+                    <div class="category-content">
+                        
+                        <div id="sub-nang" class="subcategory active">
+                                <div class="category-header">
+                                    <h2>烤馕</h2>
+                                    <p>烤馕是新疆各民族喜爱的传统主食，以面粉、酵母、盐等为原料，经馕坑烤制而成，香气四溢。</p>
+                                </div>
+                                <div class="grid-cards">
+                                    <div class="card" onclick="navigateToDetail('food', 'nang-1')">
+                                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20nang%20bread%20traditional%20oven%20baked%20golden&image_size=landscape_4_3')"></div>
+                                        <div class="card-content">
+                                            <h3>馕的种类</h3>
+                                            <p>有肉馕、油馕、芝麻馕、皮牙子馕等多种口味，各具特色。</p>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('food', 'nang-1')">查看详情</button>
+                                        </div>
+                                    </div>
+                                    <div class="card" onclick="navigateToDetail('food', 'nang-2')">
+                                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20nang%20making%20traditional%20process%20flour%20dough&image_size=landscape_4_3')"></div>
+                                        <div class="card-content">
+                                            <h3>烤制工艺</h3>
+                                            <p>在特制的馕坑中烤制，火候掌握是关键，外酥内软，香气扑鼻。</p>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('food', 'nang-2')">查看详情</button>
+                                        </div>
+                                    </div>
+                                    <div class="card" onclick="navigateToDetail('food', 'nang-show')">
+                                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20nang%20bread%20display%20various%20types%20exhibition&image_size=landscape_4_3')"></div>
+                                        <div class="card-content">
+                                            <h3>烤馕展示</h3>
+                                            <p>展示不同种类、不同工艺的烤馕，展现新疆传统面食文化的丰富与魅力。</p>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('food', 'nang-show')">查看详情</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="sub-gangzirou" class="subcategory">
+                                <div class="category-header">
+                                    <h2>缸子肉</h2>
+                                    <p>缸子肉是喀什特色美食，将羊肉、胡萝卜、洋葱等放入搪瓷缸中慢炖，肉质鲜嫩，汤味鲜美。</p>
+                                </div>
+                                <div class="grid-cards">
+                                    <div class="card" onclick="navigateToDetail('food', 'gangzirou-1')">
+                                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20gangzirou%20lamb%20meat%20stew%20enamel%20pot%20delicious&image_size=landscape_4_3')"></div>
+                                        <div class="card-content">
+                                            <h3>缸子肉做法</h3>
+                                            <p>选用优质羊肉，搭配胡萝卜、洋葱、土豆，用搪瓷缸慢火炖煮数小时。</p>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('food', 'gangzirou-1')">查看详情</button>
+                                        </div>
+                                    </div>
+                                    <div class="card" onclick="navigateToDetail('food', 'shijingmeiwei')">
+                                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20street%20food%20stall%20gangzirou%20traditional&image_size=landscape_4_3')"></div>
+                                        <div class="card-content">
+                                            <h3>市井美味</h3>
+                                            <p>喀什街头常见的早餐，配上烤馕，是当地人最爱的美食之一。</p>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('food', 'shijingmeiwei')">查看详情</button>
+                                        </div>
+                                    </div>
+                                    <div class="card" onclick="navigateToDetail('food', 'gangzirou-show')">
+                                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20gangzirou%20lamb%20stew%20enamel%20cup%20delicious&image_size=landscape_4_3')"></div>
+                                        <div class="card-content">
+                                            <h3>缸子肉展示</h3>
+                                            <p>展示传统缸子肉制作工艺与文化，品味喀什地道美食的独特魅力。</p>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('food', 'gangzirou-show')">查看详情</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="sub-zhuafan" class="subcategory">
+                                <div class="category-header">
+                                    <h2>羊肉抓饭</h2>
+                                    <p>羊肉抓饭是新疆经典美食，以大米、羊肉、胡萝卜、洋葱为主要原料，油亮生辉，香气诱人。</p>
+                                </div>
+                                <div class="grid-cards">
+                                    <div class="card" onclick="navigateToDetail('food', 'zhuafan-1')">
+                                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20pilaf%20rice%20lamb%20traditional%20food%20colorful&image_size=landscape_4_3')"></div>
+                                        <div class="card-content">
+                                            <h3>抓饭制作</h3>
+                                            <p>先将羊肉炒香，加入胡萝卜、洋葱翻炒，再加入大米焖煮，油香四溢。</p>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('food', 'zhuafan-1')">查看详情</button>
+                                        </div>
+                                    </div>
+                                    <div class="card" onclick="navigateToDetail('food', 'zhuafan-2')">
+                                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20wedding%20pilaf%20feast%20traditional%20ceremony&image_size=landscape_4_3')"></div>
+                                        <div class="card-content">
+                                            <h3>节庆美食</h3>
+                                            <p>在重要节日和喜庆场合，抓饭是必不可少的主菜，象征丰收和团圆。</p>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('food', 'zhuafan-2')">查看详情</button>
+                                        </div>
+                                    </div>
+                                    <div class="card" onclick="navigateToDetail('food', 'zhuafan-show')">
+                                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20pilaf%20rice%20lamb%20display%20exhibition&image_size=landscape_4_3')"></div>
+                                        <div class="card-content">
+                                            <h3>羊肉抓饭展示</h3>
+                                            <p>展示新疆传统羊肉抓饭的制作工艺与文化，品味地道美食的独特魅力。</p>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" onclick="navigateToDetail('food', 'zhuafan-show')">查看详情</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="sub-more" class="subcategory">
+                                <div class="category-header">
+                                    <h2>更多美食</h2>
+                                    <p>喀什美食丰富多彩，除了经典美食，还有许多独特的风味小吃等待您的发现。</p>
+                                </div>
+                                <div class="grid-cards">
+                                    <div class="card" onclick="navigateToDetail('food', 'samsa')">
+                                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20samsa%20samosa%20fried%20pastry%20traditional%20snack&image_size=landscape_4_3')"></div>
+                                        <div class="card-content">
+                                            <h3>烤包子</h3>
+                                            <p>外皮酥脆，内馅鲜香，是喀什最受欢迎的小吃之一。</p>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" style="width: 100%;" onclick="navigateToDetail('food', 'samsa')">查看详情</button>
+                                        </div>
+                                    </div>
+                                    <div class="card" onclick="navigateToDetail('food', 'lagman')">
+                                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20lagman%20noodles%20traditional%20handmade%20soup&image_size=landscape_4_3')"></div>
+                                        <div class="card-content">
+                                            <h3>拉条子</h3>
+                                            <p>手工拉制的面条，劲道爽滑，配上各式浇头，美味无比。</p>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" style="width: 100%;" onclick="navigateToDetail('food', 'lagman')">查看详情</button>
+                                        </div>
+                                    </div>
+                                    <div class="card" onclick="navigateToDetail('food', 'shouzhua')">
+                                        <div class="card-img" style="background-image: url('https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20shurpa%20soup%20vegetables%20meat%20traditional&image_size=landscape_4_3')"></div>
+                                        <div class="card-content">
+                                            <h3>手抓肉</h3>
+                                            <p>精选羊肉清炖，肉质鲜嫩，原汁原味，体现了新疆美食的质朴。</p>
+                                        </div>
+                                        <div class="card-footer">
+                                            <button class="btn" style="width: 100%;" onclick="navigateToDetail('food', 'shouzhua')">查看详情</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+    <script>
+        function navigateToDetail(category, id) {
+            window.location.href = 'detail.html?category=' + category + '&id=' + id;
+        }
+    </script>
+</body>
+</html>

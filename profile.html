@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的喀什 - 喀什漫游</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">喀什漫游</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="impression.html">印象喀什</a></li>
+                <li><a href="products.html">工艺珍品</a></li>
+                <li><a href="profile.html">我的喀什</a></li>
+            </ul>
+            <div class="auth-links">
+                <button class="btn btn-outline" onclick="openModal('login')">登录</button>
+                <button class="btn btn-primary" onclick="openModal('register')">注册</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="profile-page">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=user%20avatar%20portrait%20friendly&image_size=square" alt="用户头像">
+                </div>
+                <div class="profile-info">
+                    <h2>游客</h2>
+                    <p>尚未登录</p>
+                    <button class="btn btn-primary" onclick="openModal('login')">登录/注册</button>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h3>我的收藏</h3>
+                <div class="collection-grid">
+                    <div class="collection-item" onclick="navigateToDetail('architecture', 'kashgar-old')">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20ancient%20city%20silk%20road%20landscape&image_size=landscape_4_3" alt="喀什老城">
+                        <p>喀什老城</p>
+                    </div>
+                    <div class="collection-item" onclick="navigateToDetail('food', 'zhuafan-show')">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20zhuafan%20pilaf%20lamb%20rice%20traditional&image_size=landscape_4_3" alt="抓饭">
+                        <p>抓饭</p>
+                    </div>
+                    <div class="collection-item" onclick="navigateToDetail('costume', 'silk-1')">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Adras%20silk%20fabric%20colorful%20pattern&image_size=landscape_4_3" alt="艾德莱斯绸">
+                        <p>艾德莱斯绸</p>
+                    </div>
+                </div>
+                <p class="empty-hint">登录后可查看和管理您的收藏</p>
+            </div>
+
+            <div class="profile-section">
+                <h3>我的足迹</h3>
+                <div class="history-list">
+                    <div class="history-item" onclick="navigateToDetail('architecture', 'kashgar-old')">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20ancient%20city&image_size=landscape_4_3" alt="足迹1">
+                        <div class="history-info">
+                            <h4>喀什老城</h4>
+                            <p>建筑之美 > 民居建筑</p>
+                        </div>
+                    </div>
+                    <div class="history-item" onclick="navigateToDetail('food', 'zhuafan-show')">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20pilaf%20food&image_size=landscape_4_3" alt="足迹2">
+                        <div class="history-info">
+                            <h4>抓饭</h4>
+                            <p>舌尖喀什 > 主食类</p>
+                        </div>
+                    </div>
+                    <div class="history-item" onclick="navigateToDetail('heritage', 'craft-1')">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Yingjisha%20knife&image_size=landscape_4_3" alt="足迹3">
+                        <div class="history-info">
+                            <h4>英吉沙小刀</h4>
+                            <p>非遗传承 > 手工艺</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-section">
+                <h3>我的咨询</h3>
+                <div class="consult-list">
+                    <div class="consult-item" onclick="showConsultDetail()">
+                        <h4>英吉沙小刀 - 咨询</h4>
+                        <p>您好，请问这款小刀的材质是什么？</p>
+                        <span class="consult-status pending">待回复</span>
+                    </div>
+                </div>
+                <p class="empty-hint">登录后可查看您的咨询记录</p>
+                
+                <div class="consult-form-section">
+                    <h4>发起咨询</h4>
+                    <form id="consult-form">
+                        <div class="form-group">
+                            <label>咨询主题</label>
+                            <select id="consult-topic" required>
+                                <option value="">请选择咨询主题</option>
+                                <option value="architecture">建筑相关</option>
+                                <option value="food">美食相关</option>
+                                <option value="craft">手工艺相关</option>
+                                <option value="music">乐器相关</option>
+                                <option value="costume">服饰相关</option>
+                                <option value="other">其他</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>咨询内容</label>
+                            <textarea id="consult-content" rows="4" placeholder="请输入您的问题..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">提交咨询</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>喀什漫游</h3>
+                <p>探索丝路文化，感受喀什魅力</p>
+            </div>
+            <div class="footer-section">
+                <h4>快速导航</h4>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="impression.html">印象喀什</a></li>
+                    <li><a href="products.html">工艺珍品</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>联系我们</h4>
+                <p>电话：400-888-8888</p>
+                <p>邮箱：info@kashgar.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 喀什漫游 版权所有</p>
+        </div>
+    </footer>
+
+    <!-- 登录模态框 -->
+    <div id="modal-login" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-login')">×</span>
+            <div class="modal-header">
+                <h2>登录</h2>
+            </div>
+            <form class="modal-form" id="login-form">
+                <div class="form-group">
+                    <label>邮箱</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="login-admin"> 管理者模式
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">登录</button>
+                <p class="form-link">还没有账号？<a href="#" onclick="openModal('register')">立即注册</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- 注册模态框 -->
+    <div id="modal-register" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-register')">×</span>
+            <div class="modal-header">
+                <h2>注册</h2>
+            </div>
+            <form class="modal-form" id="register-form">
+                <div class="form-group">
+                    <label>昵称</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                <div class="form-group">
+                    <label>邮箱</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">注册</button>
+                <p class="form-link">已有账号？<a href="#" onclick="openModal('login')">立即登录</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function navigateToDetail(category, key) {
+            window.location.href = `detail.html?category=${category}&id=${key}`;
+        }
+
+        function openModal(modalType) {
+            document.getElementById(`modal-${modalType}`).style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal(modal.id);
+                }
+            });
+        });
+
+        function showConsultDetail() {
+            alert('咨询详情：\n\n标题：英吉沙小刀 - 咨询\n内容：您好，请问这款小刀的材质是什么？\n状态：待回复\n\n英吉沙小刀通常采用优质钢材制作，经过精细打磨和热处理，刀刃锋利且耐用。刀柄常用牛角、骨头、铜等材料装饰，工艺精美。');
+        }
+
+        document.getElementById('consult-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const topic = document.getElementById('consult-topic').value;
+            const content = document.getElementById('consult-content').value;
+            
+            const topics = {
+                'architecture': '建筑相关',
+                'food': '美食相关',
+                'craft': '手工艺相关',
+                'music': '乐器相关',
+                'costume': '服饰相关',
+                'other': '其他'
+            };
+            
+            const consultList = document.querySelector('.consult-list');
+            const newConsult = document.createElement('div');
+            newConsult.className = 'consult-item';
+            newConsult.onclick = showConsultDetail;
+            newConsult.innerHTML = `
+                <h4>${topics[topic]} - 咨询</h4>
+                <p>${content}</p>
+                <span class="consult-status pending">待回复</span>
+            `;
+            
+            consultList.appendChild(newConsult);
+            
+            alert(`咨询提交成功！\n\n主题：${topics[topic]}\n内容：${content}\n\n我们会尽快回复您的咨询。`);
+            
+            document.getElementById('consult-form').reset();
+        });
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            closeModal('modal-login');
+            
+            const email = document.getElementById('login-email').value;
+            const isAdmin = document.getElementById('login-admin').checked;
+            
+            if (isAdmin) {
+                window.location.href = 'admin.html';
+                return;
+            }
+            
+            const username = email.split('@')[0];
+            
+            document.querySelector('.profile-info h2').textContent = username;
+            document.querySelector('.profile-info p').textContent = email;
+            document.querySelector('.profile-info button').style.display = 'none';
+            
+            document.querySelector('.auth-links').style.display = 'none';
+            document.querySelector('.profile-header').classList.add('logged-in');
+            
+            document.querySelector('.empty-hint').style.display = 'none';
+            
+            document.querySelectorAll('.collection-item').forEach(item => {
+                item.style.cursor = 'pointer';
+                item.style.opacity = '1';
+            });
+            
+            alert('登录成功！');
+        });
+
+        document.getElementById('register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            closeModal('modal-register');
+            alert('注册成功！请登录');
+            openModal('login');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>印象喀什 - 喀什漫游</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">喀什漫游</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="impression.html">印象喀什</a></li>
+                <li><a href="products.html">工艺珍品</a></li>
+                <li><a href="profile.html">我的喀什</a></li>
+            </ul>
+            <div class="auth-links">
+                <button class="btn btn-outline" onclick="openModal('login')">登录</button>
+                <button class="btn btn-primary" onclick="openModal('register')">注册</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="impression-page">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1>印象喀什</h1>
+                    <p>一座活着的丝路古城</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2>城市总览</h2>
+                </div>
+                <div class="section-content">
+                    <div class="text-block">
+                        <p>喀什位于中国新疆西南部，是古丝绸之路的重镇，东西方文明在这里交汇融合。作为中国最西端的城市，喀什有着独特的地理和文化地位。</p>
+                        <p>喀什噶尔，意为"玉石集中之地"，历史上是西域三十六国之一的疏勒国所在地，自古以来就是东西方贸易和文化交流的重要枢纽。</p>
+                    </div>
+                    <div class="image-block">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20city%20panorama%20ancient%20silk%20road%20sunset&image_size=landscape_16_9" alt="喀什全景">
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2>历史沿革</h2>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">汉代</div>
+                        <div class="timeline-content">
+                            <h3>疏勒国</h3>
+                            <p>喀什作为西域三十六国之一的疏勒国，是丝绸之路南道的重要城邦。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">唐代</div>
+                        <div class="timeline-content">
+                            <h3>安西四镇</h3>
+                            <p>喀什成为安西都护府管辖下的重要军事和商贸中心。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">清代</div>
+                        <div class="timeline-content">
+                            <h3>喀什噶尔</h3>
+                            <p>成为新疆南部的政治、经济、文化中心。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">现代</div>
+                        <div class="timeline-content">
+                            <h3>开放之城</h3>
+                            <p>喀什经济特区的设立，开启了新时代的发展篇章。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2>自然崇拜文化</h2>
+                </div>
+                <div class="section-content">
+                    <div class="image-block">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20Turkic%20mythology%20sun%20moon%20stars%20symbols&image_size=landscape_16_9" alt="自然崇拜">
+                    </div>
+                    <div class="text-block">
+                        <h3>《乌古斯可汗的传说》</h3>
+                        <p>在古老的突厥传说中，乌古斯可汗被认为是太阳、月亮、星星的化身，体现了古代西域民族对自然的敬畏与崇拜。</p>
+                        <h3>五色崇拜</h3>
+                        <p>蓝(天)、黄(太阳/大地)、绿(绿洲/生命)、红(火/热情)、白(纯洁)，这五种颜色在喀什文化中具有特殊的象征意义。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-header">
+                    <h2>多元文化融合</h2>
+                </div>
+                <div class="section-content">
+                    <div class="text-block">
+                        <p>喀什是多民族聚居的城市，汉、回、维吾尔、哈萨克等民族在这里和谐共处，形成了独特的文化风貌。</p>
+                        <p>伊斯兰文化与希腊几何学在这里交融，形成了独特的建筑和装饰艺术风格，体现了丝路文明的多元性。</p>
+                    </div>
+                    <div class="image-block">
+                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20cultural%20fusion%20architecture%20Islamic%20Chinese%20style&image_size=landscape_16_9" alt="文化融合">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>喀什漫游</h3>
+                <p>探索丝路文化，感受喀什魅力</p>
+            </div>
+            <div class="footer-section">
+                <h4>快速导航</h4>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="impression.html">印象喀什</a></li>
+                    <li><a href="products.html">工艺珍品</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>联系我们</h4>
+                <p>电话：400-888-8888</p>
+                <p>邮箱：info@kashgar.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 喀什漫游 版权所有</p>
+        </div>
+    </footer>
+
+    <!-- 登录模态框 -->
+    <div id="modal-login" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-login')">×</span>
+            <div class="modal-header">
+                <h2>登录</h2>
+            </div>
+            <form class="modal-form" id="login-form">
+                <div class="form-group">
+                    <label>邮箱</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">登录</button>
+                <p class="form-link">还没有账号？<a href="#" onclick="openModal('register')">立即注册</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- 注册模态框 -->
+    <div id="modal-register" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-register')">×</span>
+            <div class="modal-header">
+                <h2>注册</h2>
+            </div>
+            <form class="modal-form" id="register-form">
+                <div class="form-group">
+                    <label>昵称</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                <div class="form-group">
+                    <label>邮箱</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">注册</button>
+                <p class="form-link">已有账号？<a href="#" onclick="openModal('login')">立即登录</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModal(modalType) {
+            document.getElementById(`modal-${modalType}`).style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal(modal.id);
+                }
+            });
+        });
+
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            closeModal('modal-login');
+            alert('登录成功！');
+        });
+
+        document.getElementById('register-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            closeModal('modal-register');
+            alert('注册成功！请登录');
+            openModal('login');
+        });
+    </script>
+</body>
+</html>

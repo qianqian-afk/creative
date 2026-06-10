@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>详情页 - 喀什漫游</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .detail-page {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        .back-btn {
+            background: none;
+            border: none;
+            color: #B4653A;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+            padding: 0.5rem 1rem;
+        }
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+        .detail-header {
+            margin-bottom: 2rem;
+        }
+        .detail-header h1 {
+            color: #A45D2E;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .detail-header p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        .carousel-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .carousel {
+            display: flex;
+            overflow: hidden;
+            height: 400px;
+        }
+        .carousel-slide {
+            flex: 0 0 100%;
+            display: none;
+        }
+        .carousel-slide.active {
+            display: block;
+        }
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .carousel-prev, .carousel-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.8);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: #333;
+        }
+        .carousel-prev { left: 10px; }
+        .carousel-next { right: 10px; }
+        .carousel-indicators {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+        }
+        .indicator.active {
+            background: #B4653A;
+        }
+        .detail-content {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 2rem;
+        }
+        .detail-info h2 {
+            color: #A45D2E;
+            margin: 1.5rem 0 1rem;
+            font-size: 1.4rem;
+        }
+        .detail-info h2:first-child {
+            margin-top: 0;
+        }
+        .detail-info p {
+            line-height: 1.7;
+            color: #555;
+        }
+        .detail-info ul {
+            padding-left: 1.5rem;
+        }
+        .detail-info li {
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+        .detail-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .detail-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .detail-card h3 {
+            color: #A45D2E;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        .info-label {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        .info-value {
+            color: #333;
+            font-weight: 500;
+        }
+        .detail-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        .detail-actions .btn {
+            flex: 1;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .btn-primary {
+            background: #F4A261;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background: #E89655;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #F4A261;
+            color: #B4653A;
+        }
+        .btn-outline:hover {
+            background: rgba(244,162,97,0.1);
+        }
+        .btn.favorited {
+            background: #FFE4E1;
+            border-color: #FF6B6B;
+            color: #FF6B6B;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: #fff;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            overflow: hidden;
+        }
+        .close-btn {
+            float: right;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 1rem;
+        }
+        .modal-header {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .modal-header h2 {
+            margin: 0;
+            color: #333;
+        }
+        .modal-form {
+            padding: 1.5rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #555;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .form-link {
+            text-align: center;
+            margin-top: 1rem;
+            color: #666;
+        }
+        .form-link a {
+            color: #B4653A;
+            text-decoration: none;
+        }
+        @media (max-width: 768px) {
+            .detail-content {
+                grid-template-columns: 1fr;
+            }
+            .carousel {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">喀什漫游</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="impression.html">印象喀什</a></li>
+                <li><a href="products.html">工艺珍品</a></li>
+                <li><a href="profile.html">我的喀什</a></li>
+            </ul>
+            <div class="auth-links">
+                <button class="btn btn-outline" onclick="openModal('login')">登录</button>
+                <button class="btn btn-primary" onclick="openModal('register')">注册</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="detail-page">
+            <button class="back-btn" onclick="history.back()">← 返回</button>
+            
+            <div class="detail-header">
+                <h1 id="detail-title">加载中...</h1>
+                <p id="detail-breadcrumb"></p>
+            </div>
+
+            <div class="carousel-container">
+                <div class="carousel">
+                    <div class="carousel-slide active">
+                        <img id="slide-1" src="" alt="图片1">
+                    </div>
+                    <div class="carousel-slide">
+                        <img id="slide-2" src="" alt="图片2">
+                    </div>
+                    <div class="carousel-slide">
+                        <img id="slide-3" src="" alt="图片3">
+                    </div>
+                </div>
+                <button class="carousel-prev" onclick="prevSlide()">&#10094;</button>
+                <button class="carousel-next" onclick="nextSlide()">&#10095;</button>
+                <div class="carousel-indicators">
+                    <span class="indicator active" onclick="goToSlide(0)"></span>
+                    <span class="indicator" onclick="goToSlide(1)"></span>
+                    <span class="indicator" onclick="goToSlide(2)"></span>
+                </div>
+            </div>
+
+            <div class="detail-content">
+                <div class="detail-info" id="detail-info">
+                    加载中...
+                </div>
+
+                <div class="detail-sidebar">
+                    <div class="detail-card" id="detail-card">
+                        <h3>基本信息</h3>
+                    </div>
+
+                    <div class="detail-actions">
+                        <button class="btn btn-outline" id="favorite-btn" onclick="toggleFavorite()">
+                            <span>收藏</span>
+                        </button>
+                        <button class="btn btn-primary" onclick="openShare()">分享</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>喀什漫游</h3>
+                <p>探索丝路文化，感受喀什魅力</p>
+            </div>
+            <div class="footer-section">
+                <h4>快速导航</h4>
+                <ul>
+                    <li><a href="index.html">首页</a></li>
+                    <li><a href="impression.html">印象喀什</a></li>
+                    <li><a href="products.html">工艺珍品</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>联系我们</h4>
+                <p>电话：400-888-8888</p>
+                <p>邮箱：info@kashgar.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 喀什漫游 版权所有</p>
+        </div>
+    </footer>
+
+    <!-- 登录模态框 -->
+    <div id="modal-login" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-login')">×</span>
+            <div class="modal-header">
+                <h2>登录</h2>
+            </div>
+            <form class="modal-form" id="login-form">
+                <div class="form-group">
+                    <label>邮箱</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">登录</button>
+                <p class="form-link">还没有账号？<a href="#" onclick="openModal('register')">立即注册</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- 注册模态框 -->
+    <div id="modal-register" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-register')">×</span>
+            <div class="modal-header">
+                <h2>注册</h2>
+            </div>
+            <form class="modal-form" id="register-form">
+                <div class="form-group">
+                    <label>昵称</label>
+                    <input type="text" id="register-name" required>
+                </div>
+                <div class="form-group">
+                    <label>邮箱</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">注册</button>
+                <p class="form-link">已有账号？<a href="#" onclick="openModal('login')">立即登录</a></p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const detailData = {
+            architecture: {
+                'res-1': {
+                    title: '木结构密肋式平房',
+                    breadcrumb: '建筑之美 > 传统民居',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Kashgar%20wooden%20house%20architecture&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20traditional%20residence%20interior&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20old%20town%20wooden%20building&image_size=landscape_16_9'
+                    ],
+                    intro: '木结构密肋式平房是喀什传统民居的代表，以木柱、密肋梁与土坯墙的完美结合而闻名。这种建筑形式既适应了当地干燥的气候，又体现了维吾尔族独特的建筑智慧。',
+                    features: ['木柱支撑结构', '密肋梁屋顶', '土坯墙体', '四合院布局'],
+                    history: '这种建筑形式已有数百年历史，是喀什作为丝路重镇时期工匠技艺的结晶。木材主要选用当地的胡杨木和榆木，具有良好的耐久性和抗震性能。',
+                    info: {
+                        '建筑类型': '传统民居',
+                        '建筑材料': '木材、土坯',
+                        '分布区域': '喀什老城区'
+                    }
+                },
+                'res-2': {
+                    title: '高台民居',
+                    breadcrumb: '建筑之美 > 传统民居',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20Gaotai%20ancient%20residence%20terrace&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20old%20town%20houses%20on%20hill&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uyghur%20houses%20narrow%20alley&image_size=landscape_16_9'
+                    ],
+                    intro: '高台民居是喀什最具特色的传统建筑群，建在高约40米的黄土崖上，已有千年历史。这里保留了最原始的喀什风貌，是研究西域建筑文化的活化石。',
+                    features: ['依山而建', '层叠错落', '过街楼连接', '土木结构'],
+                    history: '高台民居始建于汉代，经历代不断扩建形成今天的规模。这里曾是喀什的政治、经济中心，许多历史名人曾在此居住。',
+                    info: {
+                        '建造年代': '汉代',
+                        '占地面积': '20公顷',
+                        '地理位置': '喀什市老城东北端'
+                    }
+                },
+                'mosque-1': {
+                    title: '艾提尕尔清真寺',
+                    breadcrumb: '建筑之美 > 清真寺建筑',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Id%20Kah%20Mosque%20Kashgar%20exterior&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Id%20Kah%20Mosque%20interior%20prayer%20hall&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Id%20Kah%20Mosque%20courtyard%20sunset&image_size=landscape_16_9'
+                    ],
+                    intro: '艾提尕尔清真寺是新疆最大的清真寺，也是喀什的标志性建筑。它位于喀什老城区中心，是中国西北地区伊斯兰教的活动中心。',
+                    features: ['多柱式大厅', '穹窿顶结构', '黄砖外墙', '宣礼塔'],
+                    history: '清真寺始建于1442年，历经多次扩建和修缮，形成了现在的规模。整个建筑群占地约1.68万平方米，见证了喀什作为丝路重镇的辉煌历史。',
+                    info: {
+                        '建造年代': '1442年',
+                        '占地面积': '1.68万平方米',
+                        '地理位置': '喀什市解放北路'
+                    }
+                },
+                'mosque-2': {
+                    title: '穹窿顶结构',
+                    breadcrumb: '建筑之美 > 建筑特色',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Islamic%20dome%20architecture%20Kashgar&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20dome%20ceiling%20decoration&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20mosque%20dome%20exterior&image_size=landscape_16_9'
+                    ],
+                    intro: '穹窿顶是伊斯兰建筑的标志性元素，在喀什的众多清真寺和传统建筑中广泛应用。这种结构不仅美观，还具有良好的力学性能。',
+                    features: ['半圆形穹顶', '几何图案装饰', '砖拱结构', '采光天窗'],
+                    history: '穹窿顶建筑技术随着丝绸之路传入喀什，与当地建筑传统融合，形成了独特的喀什风格。这种建筑形式既体现了伊斯兰文化的影响，也融入了本土建筑智慧。',
+                    info: {
+                        '结构类型': '砖拱穹窿',
+                        '装饰风格': '几何纹样',
+                        '应用场所': '清真寺、陵墓、宫殿'
+                    }
+                },
+                'mosque-3': {
+                    title: '伊斯兰教风格',
+                    breadcrumb: '建筑之美 > 建筑特色',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Islamic%20architecture%20geometric%20patterns%20mosaic&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Arabic%20calligraphy%20art%20Islamic%20design&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Islamic%20mosque%20minaret%20blue%20sky&image_size=landscape_16_9'
+                    ],
+                    intro: '伊斯兰教建筑风格是喀什建筑艺术的重要组成部分，以几何纹样、阿拉伯书法和对称布局为特色，展现了独特的韵律之美和宗教内涵。',
+                    features: ['几何纹样', '阿拉伯书法', '对称布局', '宣礼塔'],
+                    history: '伊斯兰教建筑风格随着伊斯兰教传入喀什，与本地建筑传统融合，形成了独具特色的喀什伊斯兰建筑风格，体现了多元文化的交融。',
+                    info: {
+                        '风格特点': '几何对称、韵律之美',
+                        '装饰元素': '几何图案、阿拉伯书法',
+                        '代表建筑': '艾提尕尔清真寺'
+                    }
+                },
+                'bazaar-1': {
+                    title: '中西亚国际大巴扎',
+                    breadcrumb: '建筑之美 > 商业建筑',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20international%20bazaar%20market&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20bazaar%20interior%20colorful&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20bazaar%20shopping%20street&image_size=landscape_16_9'
+                    ],
+                    intro: '中西亚国际大巴扎是世界上规模最大的大巴扎之一，是喀什乃至整个新疆的商业中心和旅游胜地。这里汇集了来自中亚、南亚的各种商品。',
+                    features: ['伊斯兰建筑风格', '迷宫式布局', '多层回廊', '特色穹顶'],
+                    history: '大巴扎的历史可以追溯到汉代，是古丝绸之路的重要贸易节点。现在的大巴扎建于1998年，是在原有基础上扩建而成。',
+                    info: {
+                        '占地面积': '10万平方米',
+                        '商铺数量': '4000余家',
+                        '地理位置': '喀什市东门'
+                    }
+                },
+                'res-3': {
+                    title: '维吾尔族庭院',
+                    breadcrumb: '建筑之美 > 传统民居',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20traditional%20courtyard%20house&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Kashgar%20house%20interior&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20courtyard%20garden&image_size=landscape_16_9'
+                    ],
+                    intro: '维吾尔族庭院是喀什传统民居的重要组成部分，以其独特的布局和精美的装饰而闻名。庭院内种植花草树木，是家人休息和社交的重要场所。',
+                    features: ['四合院布局', '葡萄架覆盖', '木雕装饰', '花草点缀'],
+                    history: '维吾尔族庭院建筑风格融合了中亚和本地传统，形成了独特的居住文化。庭院不仅是居住空间，更是家庭生活的中心。',
+                    info: {
+                        '布局特点': '四合院式',
+                        '装饰元素': '木雕、砖雕',
+                        '绿化特色': '葡萄架、花草'
+                    }
+                },
+                'res-4': {
+                    title: '玻璃拼贴装饰',
+                    breadcrumb: '建筑之美 > 民居装饰',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=colorful%20glass%20mosaic%20tile%20art%20Islamic%20pattern&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20glass%20tile%20mosaic%20decoration&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=colorful%20stained%20glass%20art%20geometric%20pattern&image_size=landscape_16_9'
+                    ],
+                    intro: '玻璃拼贴装饰是喀什传统建筑中独具特色的装饰艺术，以琉璃砖拼砌出连续的几何图案，门墙装饰繁复精美，形成美丽而富有变化的构图。',
+                    features: ['琉璃砖镶嵌', '几何图案', '色彩斑斓', '伊斯兰风格'],
+                    history: '玻璃拼贴装饰技艺源自中亚，随着丝绸之路传入喀什，与当地建筑传统融合。阿巴和加麻扎是喀什玻璃拼贴装饰的杰出代表，展现了高超的工艺水平。',
+                    info: {
+                        '工艺类型': '琉璃砖镶嵌',
+                        '图案特点': '几何纹样、连续图案',
+                        '代表建筑': '阿巴和加麻扎'
+                    }
+                },
+                'kashgar-old': {
+                    title: '喀什老城',
+                    breadcrumb: '建筑之美 > 民居建筑',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20ancient%20city%20traditional%20Uyghur%20architecture%20silk%20road&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20old%20town%20narrow%20streets%20traditional%20houses&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20traditional%20architecture%20Kashgar%20city&image_size=landscape_16_9'
+                    ],
+                    intro: '喀什老城是中国唯一保存完整的迷宫式城市街区，有着2000多年的历史，是古代丝绸之路北道重镇。这里保留了大量的传统民居和历史建筑，是研究西域文化的活化石。',
+                    features: ['迷宫式布局', '传统民居', '民族风情', '历史悠久'],
+                    history: '喀什老城始建于汉代，是古丝绸之路的重要节点。这里曾是西域三十六国之一的疏勒国都城，历经千年风雨，依然保留着独特的风貌和文化。',
+                    info: {
+                        '地理位置': '新疆喀什市',
+                        '历史年代': '始建于汉代',
+                        '特色': '迷宫式城市街区'
+                    }
+                }
+            },
+            costume: {
+                'silk-1': {
+                    title: '艾德莱斯扎染工艺',
+                    breadcrumb: '服饰艺术 > 艾德莱斯丝绸',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uzbek%20Ikat%20silk%20fabric%20colorful&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20silk%20dyeing%20process&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Ikat%20pattern%20detail%20vibrant%20colors&image_size=landscape_16_9'
+                    ],
+                    intro: '艾德莱斯丝绸是维吾尔族传统手工艺的瑰宝，以其独特的扎染工艺和绚丽的色彩而闻名。这种丝绸被誉为"东方的彩虹"，是喀什最具代表性的手工艺品之一。',
+                    features: ['经线扎染', '分层染色', '自然晕色', '独一'],
+                    history: '艾德莱斯丝绸的制作技艺已有2000多年历史，相传由汉代张骞从西域带回中原。这种工艺在喀什得到了很好的传承和发展。',
+                    info: {
+                        '工艺类型': '传统染织',
+                        '主要产地': '喀什、和田',
+                        '色彩特点': '红、黄、蓝、绿为主'
+                    }
+                },
+                'silk-2': {
+                    title: '纹样寓意',
+                    breadcrumb: '服饰艺术 > 艾德莱斯丝绸',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uzbek%20textile%20patterns%20floral&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20silk%20patterns%20geometric&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Ikat%20fabric%20pattern%20detail&image_size=landscape_16_9'
+                    ],
+                    intro: '艾德莱斯丝绸的纹样蕴含着丰富的文化内涵，每一种图案都有其独特的寓意。这些纹样大多取材于自然，象征着生命与自然的延续。',
+                    features: ['植物纹样', '几何图案', '自然元素', '文化符号'],
+                    history: '艾德莱斯丝绸的纹样设计传承了中亚古老的图案传统，融合了波斯、阿拉伯和本地文化元素，形成了独特的视觉语言。',
+                    info: {
+                        '纹样类型': '植物、几何、抽象',
+                        '色彩象征': '蓝天、沃土、生命',
+                        '文化寓意': '自然崇拜、吉祥祈福'
+                    }
+                },
+                'silk-3': {
+                    title: '现代应用',
+                    breadcrumb: '服饰艺术 > 艾德莱斯丝绸',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20fashion%20Ikat%20dress&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=contemporary%20silk%20accessories&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=modern%20interior%20design%20Ikat%20fabric&image_size=landscape_16_9'
+                    ],
+                    intro: '传统艾德莱斯丝绸在当代焕发出新的生命力，不仅用于传统服饰，还广泛应用于现代时装、家居装饰和文创产品。',
+                    features: ['时尚设计', '家居装饰', '文创产品', '跨界融合'],
+                    history: '近年来，艾德莱斯丝绸通过时尚周、文创设计等方式走向国际舞台，成为展示新疆文化魅力的重要载体。',
+                    info: {
+                        '应用领域': '服装、家居、文创',
+                        '设计风格': '传统与现代融合',
+                        '市场定位': '高端、文化特色'
+                    }
+                },
+                'pattern-1': {
+                    title: '几何纹样',
+                    breadcrumb: '服饰艺术 > 平面几何化装饰',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=geometric%20pattern%20Islamic%20art&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uzbek%20geometric%20design&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20textile%20geometric%20pattern&image_size=landscape_16_9'
+                    ],
+                    intro: '喀什服饰装饰以几何纹样为主，融合了波斯、阿拉伯和本地文化元素，形成独特的视觉语言。这些图案不仅美观，还蕴含着深厚的文化内涵。',
+                    features: ['对称设计', '数学美感', '多角形图案', '几何对称'],
+                    history: '几何纹样在伊斯兰艺术中占有重要地位，随着丝绸之路传入喀什，与本地传统融合，形成了独特的装饰风格。',
+                    info: {
+                        '图案类型': '八角、六角、多边形',
+                        '设计特点': '严谨对称、数学之美',
+                        '文化来源': '伊斯兰艺术、波斯文化'
+                    }
+                },
+                'pattern-2': {
+                    title: '植物纹样',
+                    breadcrumb: '服饰艺术 > 平面几何化装饰',
+                    images: [
+                        'https://picsum.photos/id/142/1200/675',
+                        'https://picsum.photos/id/145/1200/675',
+                        'https://picsum.photos/id/118/1200/675'
+                    ],
+                    intro: '植物纹样是喀什服饰装饰中常见的主题，主要以花卉、枝叶为题材，经过几何化处理，形成独特的装饰风格。',
+                    features: ['花卉题材', '自然元素', '几何化处理', '生命象征'],
+                    history: '植物纹样的运用反映了维吾尔族对自然的崇拜和热爱，每一种花卉都有其象征意义。',
+                    info: {
+                        '主要题材': '玫瑰、牡丹、葡萄',
+                        '设计手法': '自然形态几何化',
+                        '象征意义': '生命、美好、繁荣'
+                    }
+                },
+                'pattern-3': {
+                    title: '阿拉伯书法',
+                    breadcrumb: '服饰艺术 > 平面几何化装饰',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Arabic%20calligraphy%20art%20Islamic&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uzbek%20textile%20calligraphy%20pattern&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20fabric%20Arabic%20script&image_size=landscape_16_9'
+                    ],
+                    intro: '阿拉伯书法是伊斯兰艺术的重要组成部分，在喀什服饰中也有广泛应用。书法与图案的完美结合，展现了独特的艺术魅力。',
+                    features: ['书法艺术', '文字装饰', '艺术融合', '文化表达'],
+                    history: '阿拉伯书法随着伊斯兰教传入喀什，成为当地艺术的重要元素。书法内容多为吉祥语、经文或名言警句。',
+                    info: {
+                        '书写内容': '经文、吉祥语',
+                        '字体风格': '阿拉伯书法体',
+                        '艺术特点': '文字与图案融合'
+                    }
+                },
+                'tie-dye': {
+                    title: '扎染工艺',
+                    breadcrumb: '服饰艺术 > 传统工艺',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20tie%20dye%20fabric%20colorful&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tie%20dye%20process%20traditional&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=handmade%20tie%20dye%20textile&image_size=landscape_16_9'
+                    ],
+                    intro: '扎染是喀什传统的手工染色工艺，通过手工扎结染色，形成色彩斑斓的图案，彰显民族艺术魅力。',
+                    features: ['手工制作', '独特图案', '色彩丰富', '不可复制'],
+                    history: '扎染工艺在喀什有着悠久的历史，是维吾尔族妇女传统的手工艺技能之一。',
+                    info: {
+                        '工艺类型': '手工扎染',
+                        '色彩特点': '斑斓多彩',
+                        '应用领域': '服装、装饰'
+                    }
+                },
+                'men-1': {
+                    title: '维吾尔族男子服饰',
+                    breadcrumb: '服饰艺术 > 男子服饰',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20men%20traditional%20clothing&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uzbek%20men%20attire&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20man%20traditional%20dress&image_size=landscape_16_9'
+                    ],
+                    intro: '维吾尔族男子服饰以简洁大方著称，通常由长袍、坎肩、帽子等组成，体现了民族特色和地域文化。',
+                    features: ['长袍为主', '刺绣装饰', '特色帽子', '皮靴搭配'],
+                    history: '维吾尔族男子服饰经历了漫长的发展过程，融合了中亚、波斯和中原文化的影响，形成了独特的风格。',
+                    info: {
+                        '主要款式': '袷袢长袍',
+                        '装饰特点': '刺绣、图案',
+                        '配饰': '花帽、皮靴'
+                    }
+                },
+                'men-2': {
+                    title: '维吾尔族花帽',
+                    breadcrumb: '服饰艺术 > 男子服饰',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20traditional%20hat%20colorful&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20traditional%20cap%20embroidery&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uzbek%20traditional%20hat%20pattern&image_size=landscape_16_9'
+                    ],
+                    intro: '花帽是维吾尔族男子最具特色的头饰，以其精美的刺绣和独特的造型而闻名，是民族文化的重要象征。',
+                    features: ['手工刺绣', '色彩鲜艳', '图案多样', '地域特色'],
+                    history: '花帽的制作技艺已有数百年历史，不同地区的花帽有着不同的风格和特点，是维吾尔族手工艺的瑰宝。',
+                    info: {
+                        '制作工艺': '手工刺绣',
+                        '图案题材': '花卉、几何',
+                        '象征意义': '吉祥、美好'
+                    }
+                },
+                'women-1': {
+                    title: '维吾尔族女子服饰',
+                    breadcrumb: '服饰艺术 > 女子服饰',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20women%20traditional%20dress&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uzbek%20women%20attire&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20woman%20traditional%20clothing&image_size=landscape_16_9'
+                    ],
+                    intro: '维吾尔族女子服饰色彩艳丽、款式多样，以艾德莱斯丝绸为主要面料，展现了女性的优雅与美丽。',
+                    features: ['艾德莱斯丝绸', '色彩斑斓', '款式多样', '装饰精美'],
+                    history: '维吾尔族女子服饰融合了中亚和本地传统，形成了独特的风格，是民族文化的重要组成部分。',
+                    info: {
+                        '主要面料': '艾德莱斯丝绸',
+                        '装饰元素': '刺绣、金银线',
+                        '配饰': '耳环、项链'
+                    }
+                },
+                'women-2': {
+                    title: '维吾尔族头巾',
+                    breadcrumb: '服饰艺术 > 女子服饰',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20women%20headscarf%20colorful&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uzbek%20headscarf&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20woman%20headscarf%20pattern&image_size=landscape_16_9'
+                    ],
+                    intro: '头巾是维吾尔族女子重要的配饰，不仅具有装饰作用，更是民族文化和宗教信仰的体现。',
+                    features: ['色彩丰富', '图案精美', '材质多样', '佩戴方式独特'],
+                    history: '头巾文化在喀什有着悠久的历史，不同地区和场合的头巾有着不同的样式和含义。',
+                    info: {
+                        '材质': '丝绸、棉麻',
+                        '图案': '花卉、几何',
+                        '象征': '端庄、美丽'
+                    }
+                },
+                'adras-1': {
+                    title: '艾德莱斯丝绸',
+                    breadcrumb: '服饰艺术 > 艾德莱斯丝绸',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Xinjiang%20Uyghur%20traditional%20Adras%20silk%20fabric%20colorful%20ikat%20pattern%20vibrant%20colors%20textile&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uyghur%20Adras%20silk%20dress%20beautiful%20pattern%20colorful%20fabric&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20Adras%20silk%20textile%20traditional%20pattern%20vibrant%20red%20blue%20yellow&image_size=landscape_16_9'
+                    ],
+                    intro: '艾德莱斯丝绸是维吾尔族传统手工艺的瑰宝，以其独特的扎染工艺和绚丽的色彩而闻名于世。',
+                    features: ['经线扎染', '自然晕色', '色彩绚丽', '独一无二'],
+                    history: '艾德莱斯丝绸的制作技艺已有 2000 多年历史，是丝路文化交流的重要成果。',
+                    info: {
+                        '工艺': '扎经染色',
+                        '产地': '喀什、和田',
+                        '用途': '服装、装饰'
+                    }
+                },
+                'adras-2': {
+                    title: '艾德莱斯制作工艺',
+                    breadcrumb: '服饰艺术 > 艾德莱斯丝绸',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Adras%20silk%20making%20process&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20silk%20dyeing%20workshop&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=handmade%20silk%20production&image_size=landscape_16_9'
+                    ],
+                    intro: '艾德莱斯丝绸的制作工艺复杂精细，包括选丝、扎结、染色、织造等多个环节，每一步都需要精湛的技艺。',
+                    features: ['手工制作', '工序复杂', '技艺精湛', '耗时长久'],
+                    history: '艾德莱斯制作工艺是维吾尔族妇女世代传承的技艺，是民族文化的重要遗产。',
+                    info: {
+                        '工序': '选丝、扎结、染色、织造',
+                        '染料': '天然植物染料',
+                        '传承方式': '家族传承'
+                    }
+                },
+                'color-1': {
+                    title: '五色崇拜',
+                    breadcrumb: '服饰艺术 > 色彩与构图逻辑',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20five%20colors%20worship%20traditional%20culture%20blue%20white%20red%20yellow%20green%20colorful%20artistic&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Xinjiang%20Uyghur%20traditional%20clothing%20colorful%20silk%20fabric%20patterns%20five%20colors&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uyghur%20art%20color%20symbolism%20natural%20elements%20sky%20fire%20earth%20life%20artwork&image_size=landscape_16_9'
+                    ],
+                    intro: '五色崇拜是维吾尔族传统文化中的重要组成部分，五种颜色代表着自然界的五种元素和生命的循环。',
+                    features: ['蓝色代表天空', '白色代表云朵', '红色代表火焰', '黄色代表大地', '绿色代表生命'],
+                    history: '五色崇拜源于古代西域的自然崇拜，在维吾尔族的服饰、建筑和艺术中得到了充分体现。',
+                    info: {
+                        '颜色组成': '蓝、白、红、黄、绿',
+                        '文化含义': '自然元素象征',
+                        '应用领域': '服饰、建筑、绘画'
+                    }
+                },
+                'color-2': {
+                    title: '饱满构图',
+                    breadcrumb: '服饰艺术 > 色彩与构图逻辑',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20traditional%20art%20full%20composition%20symmetrical%20plant%20patterns%20floral%20design%20artistic&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Xinjiang%20carpet%20pattern%20symmetrical%20floral%20design%20balanced%20composition&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20decorative%20art%20plant%20branches%20evenly%20distributed%20rich%20pattern%20aesthetic&image_size=landscape_16_9'
+                    ],
+                    intro: '饱满构图是维吾尔族传统艺术中的重要特征，植物枝条均匀分布，构图平衡饱满，体现了独特的审美观念。',
+                    features: ['对称布局', '层次丰富', '疏密有致', '装饰性强'],
+                    history: '这种构图风格源于古代西域的装饰艺术，在丝绸之路上吸收了多种文化元素，形成了独特的艺术风格。',
+                    info: {
+                        '构图特点': '对称、饱满、均衡',
+                        '装饰元素': '植物纹样、几何图案',
+                        '应用领域': '服饰、地毯、建筑'
+                    }
+                }
+            },
+            instrument: {
+                'dutar': {
+                    title: '都塔尔',
+                    breadcrumb: '丝路回响 > 弹拨乐器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20dutar%20traditional%20lute&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dutar%20instrument%20detail&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=musician%20playing%20dutar&image_size=landscape_16_9'
+                    ],
+                    intro: '都塔尔是维吾尔族最古老的弹拨乐器之一，琴身修长，音色深沉优美，常用于独奏、伴奏和合奏。',
+                    features: ['两根琴弦', '长琴颈', '共鸣箱呈梨形', '手工制作'],
+                    history: '都塔尔的历史可以追溯到古代，是丝路文化交流的产物。它不仅是一种乐器，更是维吾尔族文化的重要象征。',
+                    info: {
+                        '琴弦数量': '2根',
+                        '长度': '约1.5米',
+                        '材质': '桑木、核桃木'
+                    }
+                },
+                'dutar-1': {
+                    title: '都塔尔构造',
+                    breadcrumb: '丝路回响 > 弹拨乐器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dutar%20instrument%20structure%20parts%20diagram%20traditional%20Uyghur%20lute&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dutar%20neck%20fingerboard%20tuning%20pegs%20close%20up&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dutar%20soundbox%20pear%20shape%20wooden%20craftsmanship&image_size=landscape_16_9'
+                    ],
+                    intro: '都塔尔构造精巧，由共鸣箱、琴颈、琴弦、琴马等部分组成，每一个部件都经过精心设计和制作。',
+                    features: ['梨形共鸣箱', '长琴颈', '两弦设计', '手工雕刻'],
+                    history: '都塔尔的构造设计经过了数百年的演变和完善，形成了独特的结构特点，既保证了音色的优美，又便于演奏。',
+                    info: {
+                        '共鸣箱': '梨形，桑木制作',
+                        '琴颈': '修长，嵌有品位',
+                        '琴弦': '羊肠弦或尼龙弦',
+                        '琴马': '木制，置于共鸣箱中央'
+                    }
+                },
+                'dutar-2': {
+                    title: '都塔尔演奏技巧',
+                    breadcrumb: '丝路回响 > 弹拨乐器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20musician%20playing%20dutar%20hands%20technique&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dutar%20playing%20posture%20traditional%20music%20performance&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dutar%20fingerpicking%20technique%20close%20up%20hands&image_size=landscape_16_9'
+                    ],
+                    intro: '都塔尔演奏技巧丰富多样，包括弹、拨、挑、扫等多种手法，能够表现出丰富的音乐表现力。',
+                    features: ['单音弹奏', '和弦伴奏', '轮指技巧', '滑音效果'],
+                    history: '都塔尔的演奏技巧是维吾尔族传统音乐文化的重要组成部分，通过口传心授代代相传。',
+                    info: {
+                        '演奏方式': '坐姿演奏',
+                        '右手技巧': '弹、拨、扫',
+                        '左手技巧': '按弦、滑音',
+                        '常用调式': 'D调、G调'
+                    }
+                },
+                'dutar-3': {
+                    title: '都塔尔乐器展示',
+                    breadcrumb: '丝路回响 > 乐器展示',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dutar%20Uyghur%20traditional%20musical%20instrument%20beautiful&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dutar%20lute%20collection%20museum%20display%20case&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uyghur%20dutar%20craftsmanship%20workshop&image_size=landscape_16_9'
+                    ],
+                    intro: '都塔尔乐器展示汇集了不同年代、不同工艺的都塔尔精品，展示了维吾尔族传统乐器制作技艺的精湛与传承。',
+                    features: ['年代收藏', '工艺展示', '制作流程', '文化传承'],
+                    history: '都塔尔制作技艺是维吾尔族传统手工艺的重要组成部分，通过展示不同时期的乐器，可以了解都塔尔的演变历程和制作工艺的发展。',
+                    info: {
+                        '展示主题': '都塔尔文化展',
+                        '展品数量': '50余件',
+                        '展示地点': '喀什民族乐器馆'
+                    }
+                },
+                'rawap': {
+                    title: '热瓦甫',
+                    breadcrumb: '丝路回响 > 弹拨乐器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20rawap%20lute&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=rawap%20instrument%20ornamented&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=musician%20playing%20rawap&image_size=landscape_16_9'
+                    ],
+                    intro: '热瓦甫是维吾尔族最具代表性的弹拨乐器之一，外形独特，装饰精美，常用于演奏热情奔放的乐曲。',
+                    features: ['多弦乐器', '半球形共鸣箱', '琴头雕刻精美', '演奏技巧丰富'],
+                    history: '热瓦甫起源于古代波斯，通过丝绸之路传入喀什，经过长期发展形成了独特的风格。',
+                    info: {
+                        '琴弦数量': '6-8根',
+                        '共鸣箱': '半球形',
+                        '装饰特点': '雕刻彩绘'
+                    }
+                },
+                'rawap-1': {
+                    title: '热瓦普形制',
+                    breadcrumb: '丝路回响 > 弹拨乐器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20rawap%20instrument%20structure%20parts%20diagram%20hemispherical%20soundbox&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=rawap%20lute%20ornate%20carved%20headstock%20decorative%20details&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uyghur%20rawap%20construction%20materials%20wood%20craftsmanship&image_size=landscape_16_9'
+                    ],
+                    intro: '热瓦普形制独特，由共鸣箱、琴颈、琴头、琴弦等部分组成，其半球形共鸣箱和精美雕刻是最显著的特征。',
+                    features: ['半球形共鸣箱', '长颈设计', '多弦结构', '雕刻装饰'],
+                    history: '热瓦普的形制经历了长期的演变，融合了波斯、阿拉伯和中国内地的乐器特点，形成了独特的维吾尔族风格。',
+                    info: {
+                        '共鸣箱': '半球形，木制蒙皮',
+                        '琴颈': '较长，嵌有品位',
+                        '琴弦': '6-8根，主奏弦2根',
+                        '装饰': '木雕、彩绘、镶嵌'
+                    }
+                },
+                'rawap-2': {
+                    title: '热瓦普演奏艺术',
+                    breadcrumb: '丝路回响 > 弹拨乐器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20musician%20playing%20rawap%20traditional%20performance%20hands&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=rawap%20player%20expressive%20performance%20traditional%20costume&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20music%20ensemble%20rawap%20solo%20performance&image_size=landscape_16_9'
+                    ],
+                    intro: '热瓦普演奏艺术独具特色，技巧丰富多样，能够表现出热烈奔放的音乐情感，是维吾尔族音乐文化的瑰宝。',
+                    features: ['弹挑技巧', '轮指技法', '滑音效果', '即兴演奏'],
+                    history: '热瓦普演奏艺术源于古代西域音乐，经过长期发展形成了独特的演奏风格和技巧体系。',
+                    info: {
+                        '演奏方式': '坐姿演奏',
+                        '右手技巧': '弹、拨、扫',
+                        '左手技巧': '按弦、滑音、颤音',
+                        '代表曲目': '《艾介姆》《拉克木卡姆》'
+                    }
+                },
+                'rawap-show': {
+                    title: '热瓦普乐器展示',
+                    breadcrumb: '丝路回响 > 乐器展示',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=rawap%20instrument%20collection%20museum%20display&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uyghur%20rawap%20exhibition&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=rawap%20craftsmanship%20workshop&image_size=landscape_16_9'
+                    ],
+                    intro: '热瓦普乐器展示汇集了不同年代、不同风格的热瓦普精品，展现了维吾尔族传统乐器制作工艺的精湛与独特魅力。',
+                    features: ['年代收藏', '地域风格', '制作工艺', '文化传承'],
+                    history: '热瓦普制作技艺是维吾尔族传统手工艺的瑰宝，通过展示不同时期的乐器，可以了解热瓦普的演变历程和制作工艺的发展。',
+                    info: {
+                        '展示主题': '热瓦普文化展',
+                        '展品数量': '30余件',
+                        '展示地点': '喀什民族乐器馆'
+                    }
+                },
+                'daf': {
+                    title: '达甫',
+                    breadcrumb: '丝路回响 > 打击乐器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20daf%20frame%20drum&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=daf%20drum%20decoration&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=musician%20playing%20daf&image_size=landscape_16_9'
+                    ],
+                    intro: '达甫即手鼓，是维吾尔族最常用的打击乐器，节奏明快，富有感染力，是各种歌舞表演中不可或缺的伴奏乐器。',
+                    features: ['圆形鼓面', '框体木制', '鼓面蒙羊皮或牛皮', '边缘装饰精美'],
+                    history: '达甫在西域有着悠久的历史，是古代龟兹乐、高昌乐中的重要乐器，至今仍广泛流传。',
+                    info: {
+                        '鼓面直径': '约40厘米',
+                        '材质': '木框、羊皮',
+                        '演奏方式': '手拍'
+                    }
+                },
+                'daf-1': {
+                    title: '达甫构造',
+                    breadcrumb: '丝路回响 > 打击乐器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20daf%20hand%20drum%20structure%20parts%20wooden%20frame%20goatskin&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=daf%20drum%20frame%20construction%20traditional%20craftsmanship&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=daf%20drum%20decorative%20rim%20ornaments%20traditional%20Uyghur&image_size=landscape_16_9'
+                    ],
+                    intro: '达甫构造精巧，由鼓框、鼓面、鼓环等部分组成，每一个部件都经过精心制作，体现了维吾尔族传统工艺的精湛。',
+                    features: ['圆形木框', '羊皮鼓面', '金属鼓环', '精美装饰'],
+                    history: '达甫的构造设计经过了长期的演变和完善，形成了独特的结构特点，既保证了音色的优美，又便于手持演奏。',
+                    info: {
+                        '鼓框': '木制，圆形',
+                        '鼓面': '羊皮或牛皮',
+                        '鼓环': '金属，固定鼓面',
+                        '装饰': '彩绘、雕刻'
+                    }
+                },
+                'daf-2': {
+                    title: '达普与舞蹈',
+                    breadcrumb: '丝路回响 > 打击乐器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20traditional%20dance%20with%20daf%20hand%20drum%20accompaniment&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20folk%20dance%20performance%20daf%20player%20traditional%20costume&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Xinjiang%20Uyghur%20dance%20group%20daf%20drum%20rhythm%20festive&image_size=landscape_16_9'
+                    ],
+                    intro: '达普是维吾尔族舞蹈中不可或缺的伴奏乐器，它与各种舞蹈形式紧密结合，为舞蹈增添了独特的韵律和激情。',
+                    features: ['节奏伴奏', '舞蹈配合', '情绪表达', '文化融合'],
+                    history: '达普与舞蹈的结合有着悠久的历史，在维吾尔族的各种节庆和表演中，达普始终是舞蹈的灵魂伴侣。',
+                    info: {
+                        '舞蹈类型': '赛乃姆、刀郎舞等',
+                        '节奏特点': '明快有力',
+                        '表演场合': '节庆、婚礼、聚会',
+                        '文化意义': '民族精神象征'
+                    }
+                },
+                'daf-show': {
+                    title: '达甫乐器展示',
+                    breadcrumb: '丝路回响 > 乐器展示',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20daf%20hand%20drum%20collection%20museum%20display&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uyghur%20daf%20drums%20exhibition&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=daf%20drum%20craftsmanship%20traditional%20workshop&image_size=landscape_16_9'
+                    ],
+                    intro: '达甫乐器展示汇集了不同工艺、不同风格的达甫手鼓精品，展现了维吾尔族传统制鼓技艺的精湛与独特魅力。',
+                    features: ['工艺展示', '地域风格', '制作流程', '文化传承'],
+                    history: '达甫制作技艺是维吾尔族传统手工艺的重要组成部分，通过展示不同时期的手鼓，可以了解达甫的演变历程和制作工艺的发展。',
+                    info: {
+                        '展示主题': '达甫文化展',
+                        '展品数量': '40余件',
+                        '展示地点': '喀什民族乐器馆'
+                    }
+                },
+                'nagara': {
+                    title: '纳格拉',
+                    breadcrumb: '丝路回响 > 打击乐器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20nagara%20kettledrums&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=nagara%20drums%20pair&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=musician%20playing%20nagara&image_size=landscape_16_9'
+                    ],
+                    intro: '纳格拉是维吾尔族传统的打击乐器，由一对大小不同的鼓组成，常用于盛大庆典和节日活动。',
+                    features: ['成对使用', '碗状鼓身', '金属外壳', '声音洪亮'],
+                    history: '纳格拉起源于中亚，是古代军乐和宫廷音乐中的重要乐器，传入喀什后成为民间庆典的必备乐器。',
+                    info: {
+                        '组成': '大小鼓各一',
+                        '材质': '铜制',
+                        '演奏方式': '鼓槌敲击'
+                    }
+                },
+                'nagra-1': {
+                    title: '纳格拉形制',
+                    breadcrumb: '丝路回响 > 打击乐器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20nagra%20kettledrum%20structure%20copper%20bowl%20shape&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=nagra%20drum%20parts%20construction%20copper%20craftsmanship&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uyghur%20nagra%20drum%20pair%20large%20small&image_size=landscape_16_9'
+                    ],
+                    intro: '纳格拉形制独特，由大小两个铜制鼓组成，鼓身呈碗状，鼓面蒙皮，是维吾尔族传统庆典中不可或缺的乐器。',
+                    features: ['碗状鼓身', '铜制外壳', '成对使用', '蒙皮鼓面'],
+                    history: '纳格拉的形制源于古代波斯和中亚地区，经过长期演变，形成了适合维吾尔族音乐特点的独特样式。',
+                    info: {
+                        '大鼓直径': '约40厘米',
+                        '小鼓直径': '约30厘米',
+                        '材质': '铜壳、羊皮',
+                        '鼓槌': '木制'
+                    }
+                },
+                'nagra-2': {
+                    title: '纳格拉的应用',
+                    breadcrumb: '丝路回响 > 打击乐器',
+                    images: [
+                        'https://picsum.photos/id/177/1200/675',
+                        'https://picsum.photos/id/116/1200/675',
+                        'https://picsum.photos/id/133/1200/675'
+                    ],
+                    intro: '纳格拉在维吾尔族的各种场合中有着广泛的应用，无论是婚礼庆典还是节日活动，都能听到它洪亮的鼓声。',
+                    features: ['婚礼伴奏', '节日庆典', '民间集会', '仪式活动'],
+                    history: '纳格拉的应用场景随着时代的发展不断扩展，从最初的宫廷音乐到如今的民间庆典，始终是维吾尔族文化的重要组成部分。',
+                    info: {
+                        '主要用途': '庆典伴奏',
+                        '演奏形式': '合奏、独奏',
+                        '地域分布': '新疆各地',
+                        '文化地位': '民族象征'
+                    }
+                },
+                'nagra-show': {
+                    title: '纳格拉乐器展示',
+                    breadcrumb: '丝路回响 > 乐器展示',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=nagara%20copper%20drum%20collection%20museum%20display&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uyghur%20nagra%20exhibition&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=nagra%20craftsmanship%20workshop&image_size=landscape_16_9'
+                    ],
+                    intro: '纳格拉乐器展示汇集了不同年代、不同工艺的纳格拉铜鼓精品，展现了维吾尔族传统制鼓技艺的精湛与独特魅力。',
+                    features: ['年代收藏', '工艺展示', '制作流程', '文化传承'],
+                    history: '纳格拉制作技艺是维吾尔族传统手工艺的瑰宝，通过展示不同时期的铜鼓，可以了解纳格拉的演变历程和制作工艺的发展。',
+                    info: {
+                        '展示主题': '纳格拉文化展',
+                        '展品数量': '20余件',
+                        '展示地点': '喀什民族乐器馆'
+                    }
+                },
+                'string-1': {
+                    title: '弹布尔',
+                    breadcrumb: '丝路回响 > 弦鸣乐器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20tanbur%20lute&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tanbur%20instrument%20detail&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=musician%20playing%20tanbur&image_size=landscape_16_9'
+                    ],
+                    intro: '弹布尔是维吾尔族传统的弹拨乐器，音色清亮，常用于独奏和伴奏，是新疆民族乐器中的瑰宝。',
+                    features: ['长琴颈', '五根琴弦', '共鸣箱呈瓢形', '音色清亮'],
+                    history: '弹布尔起源于古代波斯，通过丝绸之路传入喀什，经过长期发展形成了独特的风格。',
+                    info: {
+                        '琴弦数量': '5根',
+                        '长度': '约1.3米',
+                        '材质': '桑木'
+                    }
+                },
+                'string-2': {
+                    title: '艾捷克',
+                    breadcrumb: '丝路回响 > 弦鸣乐器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20gijak%20fiddle&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=gijak%20instrument%20detail&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=musician%20playing%20gijak&image_size=landscape_16_9'
+                    ],
+                    intro: '艾捷克是维吾尔族传统的弓弦乐器，音色优美，表现力丰富，常用于独奏、合奏和伴奏。',
+                    features: ['弓弦乐器', '梨形共鸣箱', '三根琴弦', '音色柔美'],
+                    history: '艾捷克起源于古代西域，是维吾尔族音乐文化的重要组成部分。',
+                    info: {
+                        '琴弦数量': '3根',
+                        '材质': '木、马鬃',
+                        '演奏方式': '弓拉'
+                    }
+                },
+                'string-3': {
+                    title: '萨它尔',
+                    breadcrumb: '丝路回响 > 弦鸣乐器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20satar%20lute&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=satar%20instrument%20detail&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=musician%20playing%20satar&image_size=landscape_16_9'
+                    ],
+                    intro: '萨它尔是维吾尔族传统的弹拨乐器，是十二木卡姆的主要伴奏乐器，音色深沉优美。',
+                    features: ['长琴颈', '多根琴弦', '共鸣箱呈葫芦形', '伴奏乐器'],
+                    history: '萨它尔是十二木卡姆的标志性乐器，有着悠久的历史和深厚的文化内涵。',
+                    info: {
+                        '琴弦数量': '13根',
+                        '用途': '木卡姆伴奏',
+                        '地位': '主要伴奏乐器'
+                    }
+                },
+                'wind-1': {
+                    title: '唢呐',
+                    breadcrumb: '丝路回响 > 气鸣乐器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20suona%20horn&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=suona%20instrument%20detail&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=musician%20playing%20suona&image_size=landscape_16_9'
+                    ],
+                    intro: '唢呐是维吾尔族传统的吹管乐器，声音洪亮，穿透力强，常用于喜庆场合和民间乐队。',
+                    features: ['铜管乐器', '喇叭口', '双簧哨片', '声音洪亮'],
+                    history: '唢呐起源于波斯，通过丝绸之路传入中国，在喀什得到了广泛应用和发展。',
+                    info: {
+                        '材质': '铜、木',
+                        '特点': '声音高亢',
+                        '用途': '喜庆、仪式'
+                    }
+                },
+                'wind-2': {
+                    title: '笛子',
+                    breadcrumb: '丝路回响 > 气鸣乐器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20dizi%20flute&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=dizi%20bamboo%20flute&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=musician%20playing%20dizi&image_size=landscape_16_9'
+                    ],
+                    intro: '笛子是维吾尔族传统的吹管乐器，音色悠扬，表现力丰富，是民族乐队中重要的旋律乐器。',
+                    features: ['竹制', '横吹', '六个音孔', '音色悠扬'],
+                    history: '笛子在中国有着悠久的历史，在新疆各民族中都有广泛使用。',
+                    info: {
+                        '材质': '竹',
+                        '音孔': '6个',
+                        '演奏方式': '横吹'
+                    }
+                },
+                'percussion-1': {
+                    title: '手鼓',
+                    breadcrumb: '丝路回响 > 打击乐器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20hand%20drum&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=hand%20drum%20decoration&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=musician%20playing%20hand%20drum&image_size=landscape_16_9'
+                    ],
+                    intro: '手鼓是维吾尔族最常用的打击乐器，节奏明快，是各种歌舞表演中不可或缺的伴奏乐器。',
+                    features: ['圆形', '单面蒙皮', '木制鼓框', '节奏丰富'],
+                    history: '手鼓在西域有着悠久的历史，是古代龟兹乐中的重要乐器。',
+                    info: {
+                        '直径': '约30-50厘米',
+                        '材质': '木、羊皮',
+                        '用途': '歌舞伴奏'
+                    }
+                },
+                'percussion-2': {
+                    title: '铃鼓',
+                    breadcrumb: '丝路回响 > 打击乐器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20tambourine&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=tambourine%20with%20jingles&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=musician%20playing%20tambourine&image_size=landscape_16_9'
+                    ],
+                    intro: '铃鼓是维吾尔族传统的打击乐器，鼓面蒙皮，边缘装有小铃铛，声音清脆悦耳。',
+                    features: ['单面鼓', '金属铃铛', '手持演奏', '声音清脆'],
+                    history: '铃鼓起源于中亚，是民间歌舞中常用的伴奏乐器。',
+                    info: {
+                        '铃铛数量': '多个',
+                        '材质': '木、羊皮、金属',
+                        '用途': '歌舞伴奏'
+                    }
+                }
+            },
+            food: {
+                'naan': {
+                    title: '馕',
+                    breadcrumb: '舌尖喀什 > 传统面食',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uzbek%20naan%20bread%20traditional&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=naan%20oven%20baking&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=various%20types%20of%20naan&image_size=landscape_16_9'
+                    ],
+                    intro: '馕是新疆各民族喜爱的传统面食，以面粉为主要原料，在特制的馕坑中烤制而成。喀什的馕种类繁多，风味独特。',
+                    features: ['馕坑烤制', '形状多样', '保存时间长', '营养丰富'],
+                    history: '馕的历史可以追溯到古代，是丝路商旅的必备干粮。在喀什，馕不仅是主食，更是一种文化象征。',
+                    info: {
+                        '主要原料': '面粉、水、盐',
+                        '烤制方式': '馕坑',
+                        '种类': '肉馕、油馕、芝麻馕等'
+                    }
+                },
+                'nang-1': {
+                    title: '馕的种类',
+                    breadcrumb: '舌尖喀什 > 传统面食',
+                    images: [
+                        'https://picsum.photos/id/431/1200/675',
+                        'https://picsum.photos/id/488/1200/675',
+                        'https://picsum.photos/id/225/1200/675'
+                    ],
+                    intro: '喀什的馕种类繁多，每种都有独特的风味和制作工艺，是新疆饮食文化的重要组成部分。',
+                    features: ['肉馕', '油馕', '芝麻馕', '皮牙子馕'],
+                    history: '馕的种类随着地域和民族的不同而有所差异，在喀什，馕不仅是主食，更是一种艺术和文化的体现。',
+                    info: {
+                        '肉馕': '内馅为羊肉洋葱',
+                        '油馕': '加入清油',
+                        '芝麻馕': '表面撒芝麻',
+                        '皮牙子馕': '加入洋葱'
+                    }
+                },
+                'nang-2': {
+                    title: '馕的制作',
+                    breadcrumb: '舌尖喀什 > 传统面食',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20nang%20making%20process%20kneading%20dough%20traditional&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20nang%20oven%20baking%20process%20Uyghur&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=nang%20bread%20making%20workshop%20traditional%20craft&image_size=landscape_16_9'
+                    ],
+                    intro: '馕的制作是一门传统技艺，需要经过和面、发酵、造型、烤制等多个步骤，每个环节都有讲究。',
+                    features: ['和面发酵', '手工造型', '馕坑烤制', '火候掌握'],
+                    history: '馕的制作技艺代代相传，是维吾尔族传统手工艺的重要组成部分。',
+                    info: {
+                        '原料': '面粉、水、盐、酵母',
+                        '工具': '馕坑、馕针',
+                        '时间': '约30分钟',
+                        '技巧': '火候控制'
+                    }
+                },
+                'nang-show': {
+                    title: '烤馕展示',
+                    breadcrumb: '舌尖喀什 > 美食展示',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20nang%20bread%20display%20various%20types%20exhibition&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uyghur%20nang%20collection%20museum&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=nang%20bread%20making%20workshop%20Uyghur&image_size=landscape_16_9'
+                    ],
+                    intro: '烤馕展示汇集了新疆各地不同种类、不同工艺的烤馕精品，展现了新疆传统面食文化的丰富与独特魅力。',
+                    features: ['种类展示', '工艺传承', '文化体验', '现场制作'],
+                    history: '馕文化是新疆饮食文化的重要组成部分，通过展示不同地区的馕，可以了解新疆各民族的饮食习俗和文化特色。',
+                    info: {
+                        '展示主题': '新疆馕文化展',
+                        '展品数量': '30余种',
+                        '展示地点': '喀什美食文化博物馆'
+                    }
+                },
+                'kawa': {
+                    title: '缸子肉',
+                    breadcrumb: '舌尖喀什 > 特色美食',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20kawa%20meat%20soup&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20kawa%20cooking&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=kawa%20meat%20dish&image_size=landscape_16_9'
+                    ],
+                    intro: '缸子肉是喀什特色美食，将羊肉、胡萝卜、洋葱等放入搪瓷缸中慢炖，肉质鲜嫩，汤味鲜美。',
+                    features: ['搪瓷缸炖煮', '原汁原味', '肉质酥烂', '营养丰富'],
+                    history: '缸子肉源于喀什街头的早餐摊，是当地人最爱的早餐之一，如今已成为喀什美食的一张名片。',
+                    info: {
+                        '主要食材': '羊肉、胡萝卜、洋葱',
+                        '烹饪方式': '慢炖',
+                        '特点': '原汁原味'
+                    }
+                },
+                'gangzirou-1': {
+                    title: '缸子肉做法',
+                    breadcrumb: '舌尖喀什 > 特色美食',
+                    images: [
+                        'https://picsum.photos/id/292/1200/675',
+                        'https://picsum.photos/id/425/1200/675',
+                        'https://picsum.photos/id/326/1200/675'
+                    ],
+                    intro: '缸子肉的制作讲究原汁原味，选用新鲜羊肉，搭配胡萝卜、洋葱等蔬菜，在搪瓷缸中慢火炖煮而成。',
+                    features: ['选料讲究', '慢火炖煮', '原汁原味', '营养均衡'],
+                    history: '缸子肉的做法源自喀什民间，经过多年的传承和发展，形成了独特的烹饪技艺。',
+                    info: {
+                        '主料': '带骨羊肉',
+                        '辅料': '胡萝卜、洋葱、姜片',
+                        '调料': '盐、花椒',
+                        '时间': '约2小时'
+                    }
+                },
+                'gangzirou-2': {
+                    title: '缸子肉文化',
+                    breadcrumb: '舌尖喀什 > 特色美食',
+                    images: [
+                        'https://picsum.photos/id/431/1200/675',
+                        'https://picsum.photos/id/225/1200/675',
+                        'https://picsum.photos/id/488/1200/675'
+                    ],
+                    intro: '缸子肉不仅是一道美食，更是喀什饮食文化的重要组成部分，承载着当地人的生活记忆和情感。',
+                    features: ['街头文化', '早餐文化', '民族特色', '地域符号'],
+                    history: '缸子肉从街头小摊走进餐厅，成为喀什美食的代表之一，吸引着众多游客前来品尝。',
+                    info: {
+                        '起源地': '喀什',
+                        '食用时间': '早餐',
+                        '文化意义': '地域特色',
+                        '代表餐厅': '喀什老城'
+                    }
+                },
+                'gangzirou-show': {
+                    title: '缸子肉展示',
+                    breadcrumb: '舌尖喀什 > 美食展示',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20gangzirou%20lamb%20stew%20in%20enamel%20cup%20delicious&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uyghur%20gangzirou%20meat%20soup%20carrots&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20street%20food%20gangzirou%20lamb%20meat%20stew&image_size=landscape_16_9'
+                    ],
+                    intro: '缸子肉展示呈现了喀什传统缸子肉的制作工艺与文化内涵，让您品味地道美食的独特魅力。',
+                    features: ['工艺展示', '文化传承', '现场体验', '美食品鉴'],
+                    history: '缸子肉是喀什饮食文化的重要组成部分，通过展示可以了解这道美食的起源、发展和制作技艺。',
+                    info: {
+                        '展示主题': '缸子肉文化展',
+                        '展品数量': '多种做法展示',
+                        '展示地点': '喀什美食文化博物馆'
+                    }
+                },
+                'polow': {
+                    title: '羊肉抓饭',
+                    breadcrumb: '舌尖喀什 > 传统美食',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20pilaf%20rice%20dish&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20pilaf%20cooking&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=pilaf%20with%20meat%20and%20carrots&image_size=landscape_16_9'
+                    ],
+                    intro: '羊肉抓饭是新疆经典美食，以大米、羊肉、胡萝卜、油为主料，油亮生辉，香气诱人。',
+                    features: ['油焖烹饪', '色泽金黄', '米粒分明', '营养均衡'],
+                    history: '抓饭的历史可以追溯到一千多年前，是古代西域各国宫廷的御膳，如今已成为新疆各民族喜爱的日常美食。',
+                    info: {
+                        '主要食材': '大米、羊肉、胡萝卜',
+                        '烹饪方式': '焖煮',
+                        '食用方式': '手抓'
+                    }
+                },
+                'zhuafan-1': {
+                    title: '抓饭制作',
+                    breadcrumb: '舌尖喀什 > 传统美食',
+                    images: [
+                        'https://picsum.photos/id/431/1200/675',
+                        'https://picsum.photos/id/225/1200/675',
+                        'https://picsum.photos/id/488/1200/675'
+                    ],
+                    intro: '抓饭制作讲究选料精细、火候得当，将大米、羊肉、胡萝卜、洋葱等食材完美融合，制作出口感香糯、色泽金黄的美味。',
+                    features: ['选料讲究', '火候精准', '油焖烹饪', '色泽诱人'],
+                    history: '抓饭的制作技艺代代相传，经过长期发展形成了独特的烹饪方法，是维吾尔族传统美食文化的重要组成部分。',
+                    info: {
+                        '主料': '大米、带骨羊肉',
+                        '辅料': '胡萝卜、洋葱、葡萄干',
+                        '调料': '清油、盐',
+                        '步骤': '炒、焖、蒸'
+                    }
+                },
+                'zhuafan-2': {
+                    title: '节庆美食',
+                    breadcrumb: '舌尖喀什 > 传统美食',
+                    images: [
+                        'https://picsum.photos/id/425/1200/675',
+                        'https://picsum.photos/id/292/1200/675',
+                        'https://picsum.photos/id/326/1200/675'
+                    ],
+                    intro: '节庆美食是新疆各民族在重要节日和喜庆场合中必不可少的美食，承载着人们对丰收、团圆和美好生活的向往。',
+                    features: ['节日必备', '礼仪象征', '文化传承', '民族特色'],
+                    history: '在新疆，节庆美食不仅是味觉的享受，更是文化传承的重要载体，体现了各民族的传统习俗和生活智慧。',
+                    info: {
+                        '寓意': '丰收、团圆',
+                        '场合': '节日、婚礼',
+                        '象征': '富足、吉祥',
+                        '代表美食': '抓饭、烤全羊'
+                    }
+                },
+                'zhuafan-show': {
+                    title: '羊肉抓饭展示',
+                    breadcrumb: '舌尖喀什 > 美食展示',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20pilaf%20rice%20lamb%20display%20exhibition&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uyghur%20pilaf%20museum%20collection&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20pilaf%20cooking%20workshop%20demonstration&image_size=landscape_16_9'
+                    ],
+                    intro: '羊肉抓饭展示呈现了新疆传统抓饭的制作工艺与文化内涵，让您品味地道美食的独特魅力。',
+                    features: ['工艺展示', '文化传承', '现场体验', '美食品鉴'],
+                    history: '抓饭文化是新疆饮食文化的重要组成部分，通过展示可以了解这道美食的起源、发展和制作技艺。',
+                    info: {
+                        '展示主题': '新疆抓饭文化展',
+                        '展品数量': '多种做法展示',
+                        '展示地点': '喀什美食文化博物馆'
+                    }
+                },
+                'samsa': {
+                    title: '烤包子',
+                    breadcrumb: '舌尖喀什 > 特色小吃',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20samsa%20baked%20meat%20pie%20triangle%20shape%20golden%20crispy%20crust%20traditional%20food%20photography&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20traditional%20samsa%20street%20food%20fresh%20baked%20naan%20oven%20close%20up%20delicious&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20baked%20dumplings%20samsa%20with%20lamb%20meat%20filling%20steaming%20hot%20golden%20color&image_size=landscape_16_9'
+                    ],
+                    intro: '烤包子是喀什最受欢迎的小吃之一，外皮酥脆，内馅鲜香，是当地人喜爱的街头美食。',
+                    features: ['馕坑烤制', '三角形外形', '外皮酥脆', '内馅多汁'],
+                    history: '烤包子源自中亚，是丝路饮食文化交流的产物，在喀什得到了很好的传承和发展。',
+                    info: {
+                        '主要食材': '面粉、羊肉、洋葱',
+                        '烤制方式': '馕坑',
+                        '外形': '三角形'
+                    }
+                },
+                'lagman': {
+                    title: '拉条子',
+                    breadcrumb: '舌尖喀什 > 传统面食',
+                    images: [
+                        'https://picsum.photos/id/292/1200/675',
+                        'https://picsum.photos/id/431/1200/675',
+                        'https://picsum.photos/id/1080/1200/675'
+                    ],
+                    intro: '拉条子是新疆传统的手工面条，劲道爽滑，配上各式浇头，美味无比。',
+                    features: ['手工拉制', '面条劲道', '现拉现煮', '搭配灵活'],
+                    history: '拉条子源自中亚，是维吾尔族日常饮食中不可或缺的一部分，也是招待客人的佳品。',
+                    info: {
+                        '主要食材': '面粉、水',
+                        '制作方式': '手工拉制',
+                        '特点': '劲道爽滑'
+                    }
+                },
+                'shouzhua': {
+                    title: '手抓肉',
+                    breadcrumb: '舌尖喀什 > 传统美食',
+                    images: [
+                        'https://picsum.photos/id/488/1200/675',
+                        'https://picsum.photos/id/431/1200/675',
+                        'https://picsum.photos/id/365/1200/675'
+                    ],
+                    intro: '手抓肉是新疆传统美食，精选羊肉清炖，肉质鲜嫩，原汁原味，体现了新疆美食的质朴之美。',
+                    features: ['清水炖煮', '原汁原味', '肉质酥嫩', '营养丰富'],
+                    history: '手抓肉是游牧民族饮食文化的传承，在新疆各民族中都有食用，是节日庆典的必备菜肴。',
+                    info: {
+                        '主要食材': '羊肉',
+                        '烹饪方式': '清炖',
+                        '特点': '原汁原味'
+                    }
+                },
+                'main-1': {
+                    title: '烤全羊',
+                    breadcrumb: '舌尖喀什 > 特色美食',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20roast%20whole%20lamb&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20roast%20lamb%20spices&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=roast%20lamb%20dinner%20feast&image_size=landscape_16_9'
+                    ],
+                    intro: '烤全羊是新疆最具代表性的传统美食，选用优质羊羔，用馕坑烤制，外皮金黄酥脆，内里鲜嫩多汁。',
+                    features: ['馕坑烤制', '整只烤制', '香料腌制', '外皮酥脆'],
+                    history: '烤全羊是游牧民族的传统美食，是节日庆典和招待贵宾的必备佳肴。',
+                    info: {
+                        '主要食材': '羊羔肉',
+                        '烤制方式': '馕坑',
+                        '特点': '外酥里嫩'
+                    }
+                },
+                'main-2': {
+                    title: '大盘鸡',
+                    breadcrumb: '舌尖喀什 > 特色美食',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20big%20plate%20chicken&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=spicy%20chicken%20with%20noodles&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Xinjiang%20chicken%20dish%20vegetables&image_size=landscape_16_9'
+                    ],
+                    intro: '大盘鸡是新疆特色美食，鸡肉鲜嫩，配上土豆、青椒和宽面，味道香辣浓郁，分量十足。',
+                    features: ['分量超大', '麻辣鲜香', '配菜丰富', '宽面垫底'],
+                    history: '大盘鸡起源于新疆沙湾县，现已成为全国知名的新疆美食。',
+                    info: {
+                        '主要食材': '鸡肉、土豆、宽面',
+                        '口味': '麻辣',
+                        '特点': '量大实惠'
+                    }
+                },
+                'main-3': {
+                    title: '椒麻鸡',
+                    breadcrumb: '舌尖喀什 > 特色美食',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20spicy%20pepper%20chicken&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Sichuan%20style%20spicy%20chicken&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chili%20chicken%20cold%20dish&image_size=landscape_16_9'
+                    ],
+                    intro: '椒麻鸡是新疆特色凉菜，鸡肉撕成丝，拌以花椒、辣椒等调料，麻辣鲜香，口感爽滑。',
+                    features: ['麻辣鲜香', '口感爽滑', '凉菜', '花椒浓郁'],
+                    history: '椒麻鸡是新疆各民族喜爱的传统凉菜，是夏日解暑的佳品。',
+                    info: {
+                        '主要食材': '鸡肉',
+                        '口味': '麻辣',
+                        '特点': '清爽开胃'
+                    }
+                },
+                'snack-1': {
+                    title: '烤羊肉串',
+                    breadcrumb: '舌尖喀什 > 风味小吃',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20grilled%20lamb%20skewers&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=BBQ%20lamb%20kebab%20grill&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20kebab%20street%20food&image_size=landscape_16_9'
+                    ],
+                    intro: '烤羊肉串是新疆最著名的小吃，选用优质羊肉，用红柳木签串起，炭火烤制，香气四溢。',
+                    features: ['炭火烤制', '红柳木签', '孜然调味', '香气扑鼻'],
+                    history: '烤羊肉串是新疆街头文化的重要组成部分，是游客必尝的美食。',
+                    info: {
+                        '主要食材': '羊肉',
+                        '烤制方式': '炭火',
+                        '特点': '外焦里嫩'
+                    }
+                },
+                'snack-2': {
+                    title: '羊杂碎',
+                    breadcrumb: '舌尖喀什 > 风味小吃',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20sheep%20offal%20soup&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20offal%20soup&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Xinjiang%20sheep%20soup%20bowl&image_size=landscape_16_9'
+                    ],
+                    intro: '羊杂碎是新疆特色小吃，以羊的内脏为原料，熬制成汤，味道鲜美，营养丰富。',
+                    features: ['内脏熬汤', '味道鲜美', '营养丰富', '暖胃驱寒'],
+                    history: '羊杂碎是游牧民族利用食材的传统美食，是冬季暖胃的佳品。',
+                    info: {
+                        '主要食材': '羊内脏',
+                        '烹饪方式': '熬煮',
+                        '特点': '汤鲜味美'
+                    }
+                },
+                'snack-3': {
+                    title: '米肠子面肺子',
+                    breadcrumb: '舌尖喀什 > 风味小吃',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20rice%20sausage%20lung&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Xinjiang%20offal%20dish&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20street%20food%20sausage&image_size=landscape_16_9'
+                    ],
+                    intro: '米肠子面肺子是新疆传统小吃，以羊肠灌米、羊肺灌面制成，口感独特，风味浓郁。',
+                    features: ['灌制工艺', '口感独特', '风味浓郁', '传统小吃'],
+                    history: '米肠子面肺子是维吾尔族传统美食，是街头巷尾常见的小吃。',
+                    info: {
+                        '主要食材': '羊肠、羊肺、米、面',
+                        '制作方式': '灌制',
+                        '特点': '口感丰富'
+                    }
+                },
+                'drink-1': {
+                    title: '卡瓦斯',
+                    breadcrumb: '舌尖喀什 > 特色饮品',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20kvass%20drink&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20fermented%20beverage&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20traditional%20drink&image_size=landscape_16_9'
+                    ],
+                    intro: '卡瓦斯是新疆传统的发酵饮品，以蜂蜜、麦芽等为原料发酵而成，口感酸甜，清爽解渴。',
+                    features: ['天然发酵', '酸甜可口', '清爽解渴', '传统饮品'],
+                    history: '卡瓦斯起源于俄罗斯，传入新疆后成为当地受欢迎的传统饮品。',
+                    info: {
+                        '主要原料': '蜂蜜、麦芽',
+                        '制作方式': '发酵',
+                        '特点': '酸甜清爽'
+                    }
+                },
+                'drink-2': {
+                    title: '奶茶',
+                    breadcrumb: '舌尖喀什 > 特色饮品',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20milk%20tea&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Xinjiang%20tea&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20tea%20culture&image_size=landscape_16_9'
+                    ],
+                    intro: '奶茶是新疆各民族喜爱的传统饮品，以砖茶和牛奶熬制而成，味道香浓，营养丰富。',
+                    features: ['砖茶熬制', '牛奶调味', '味道香浓', '营养丰富'],
+                    history: '奶茶是游牧民族的传统饮品，是日常生活中不可或缺的一部分。',
+                    info: {
+                        '主要原料': '砖茶、牛奶',
+                        '制作方式': '熬煮',
+                        '特点': '香浓醇厚'
+                    }
+                },
+                'shijingmeiwei': {
+                    title: '市井美味',
+                    breadcrumb: '舌尖喀什 > 市井美食',
+                    images: [
+                        'https://picsum.photos/id/425/1200/675',
+                        'https://picsum.photos/id/326/1200/675',
+                        'https://picsum.photos/id/292/1200/675'
+                    ],
+                    intro: '市井美味是喀什街头巷尾的特色小吃集合，展现了喀什独特的市井饮食文化，是感受当地生活气息的最佳方式。',
+                    features: ['街头小吃', '地方特色', '物美价廉', '种类丰富'],
+                    history: '喀什的市井美食源于民间，是当地人民生活的真实写照，代代相传，形成了独特的饮食文化。',
+                    info: {
+                        '代表小吃': '烤包子、手抓肉、米肠子',
+                        '分布区域': '喀什老城、大巴扎',
+                        '特色': '原汁原味',
+                        '最佳体验': '夜市'
+                    }
+                }
+            },
+            heritage: {
+                'craft-1': {
+                    title: '英吉沙小刀',
+                    breadcrumb: '非遗传承 > 传统手工艺',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Yingjisha%20knife%20traditional&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20handmade%20knife&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20knife%20craftsmanship&image_size=landscape_16_9'
+                    ],
+                    intro: '英吉沙小刀是新疆著名的传统手工艺品，以其精湛的工艺和精美的装饰而闻名于世。',
+                    features: ['手工锻造', '精美装饰', '锋利耐用', '造型独特'],
+                    history: '英吉沙小刀的制作技艺已有数百年历史，是维吾尔族手工艺的瑰宝。',
+                    info: {
+                        '产地': '英吉沙县',
+                        '材质': '钢材',
+                        '特点': '锋利精美'
+                    }
+                },
+                'craft-2': {
+                    title: '土陶烧制',
+                    breadcrumb: '非遗传承 > 传统手工艺',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20traditional%20pottery&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20clay%20pottery&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20pottery%20workshop&image_size=landscape_16_9'
+                    ],
+                    intro: '土陶烧制是喀什传统手工艺，以本地粘土为原料，手工制作各种器皿，具有独特的艺术风格。',
+                    features: ['手工制作', '本地粘土', '传统工艺', '质朴美观'],
+                    history: '喀什土陶烧制技艺已有千年历史，是丝路文化的重要组成部分。',
+                    info: {
+                        '原料': '本地粘土',
+                        '工艺': '手工捏制、烧制',
+                        '用途': '日用器皿'
+                    }
+                },
+                'craft-3': {
+                    title: '艾德莱斯织造',
+                    breadcrumb: '非遗传承 > 传统手工艺',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Adras%20weaving%20traditional&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20silk%20weaving&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Ikat%20weaving%20process&image_size=landscape_16_9'
+                    ],
+                    intro: '艾德莱斯织造是维吾尔族传统丝织工艺，以独特的扎染和织造技艺制作精美丝绸。',
+                    features: ['扎经染色', '手工织造', '色彩绚丽', '独一无二'],
+                    history: '艾德莱斯织造技艺已有2000多年历史，是国家级非物质文化遗产。',
+                    info: {
+                        '工艺': '扎经染色、手工织造',
+                        '原料': '丝绸',
+                        '地位': '国家级非遗'
+                    }
+                },
+                'music-1': {
+                    title: '十二木卡姆',
+                    breadcrumb: '非遗传承 > 传统音乐',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20Muqam%20music&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uyghur%20orchestra&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Muqam%20performance%20Kashgar&image_size=landscape_16_9'
+                    ],
+                    intro: '十二木卡姆是维吾尔族传统音乐的精华，是集歌、舞、乐为一体的大型套曲，被誉为"东方音乐明珠"。',
+                    features: ['大型套曲', '歌乐舞一体', '流传广泛', '文化瑰宝'],
+                    history: '十二木卡姆起源于古代西域，经过长期发展形成了完整的体系，是世界非物质文化遗产。',
+                    info: {
+                        '组成': '12个套曲',
+                        '地位': '世界非物质文化遗产',
+                        '特点': '博大精深'
+                    }
+                },
+                'music-2': {
+                    title: '麦西来甫',
+                    breadcrumb: '非遗传承 > 传统舞蹈',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20Meshrep%20dance&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uyghur%20dance&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20folk%20dance%20performance&image_size=landscape_16_9'
+                    ],
+                    intro: '麦西来甫是维吾尔族传统的民间歌舞聚会，是集音乐、舞蹈、歌唱、游戏于一体的综合性文化活动。',
+                    features: ['歌舞聚会', '群众参与', '形式多样', '欢乐喜庆'],
+                    history: '麦西来甫在新疆各民族中广泛流传，是民间文化生活的重要组成部分。',
+                    info: {
+                        '形式': '歌舞、游戏',
+                        '特点': '群众性',
+                        '意义': '文化交流'
+                    }
+                },
+                'festival-1': {
+                    title: '古尔邦节',
+                    breadcrumb: '非遗传承 > 民俗节庆',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Eid%20al-Adha%20celebration&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Muslim%20festival%20sacrifice&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20Eid%20celebration&image_size=landscape_16_9'
+                    ],
+                    intro: '古尔邦节是伊斯兰教的重要节日，也是新疆各穆斯林民族的盛大节日，人们会进行宰牲、聚餐、走亲访友等活动。',
+                    features: ['宰牲仪式', '家庭聚餐', '走亲访友', '欢乐祥和'],
+                    history: '古尔邦节源于伊斯兰教传统，是穆斯林重要的宗教节日，在新疆有着广泛的影响。',
+                    info: {
+                        '时间': '伊斯兰历12月10日',
+                        '活动': '宰牲、聚餐',
+                        '意义': '感恩、奉献'
+                    }
+                },
+                'festival-2': {
+                    title: '肉孜节',
+                    breadcrumb: '非遗传承 > 民俗节庆',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Eid%20al-Fitr%20celebration&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Muslim%20festival%20feast&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20Ramadan%20festival&image_size=landscape_16_9'
+                    ],
+                    intro: '肉孜节是伊斯兰教斋月结束后的盛大节日，人们会进行祈祷、聚餐、互赠礼物等活动。',
+                    features: ['开斋庆祝', '宗教祈祷', '家庭团聚', '互赠礼物'],
+                    history: '肉孜节是伊斯兰教重要节日，标志着斋月的结束，是穆斯林欢乐团聚的时刻。',
+                    info: {
+                        '时间': '斋月结束后',
+                        '活动': '祈祷、聚餐',
+                        '意义': '感恩、团聚'
+                    }
+                }
+            },
+            product: {
+                '1': {
+                    title: '英吉沙小刀',
+                    breadcrumb: '工艺珍品 > 刀具',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Yingjisha%20knife%20handmade&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Uyghur%20knife%20gift&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20handicraft%20knife&image_size=landscape_16_9'
+                    ],
+                    intro: '英吉沙小刀是新疆著名的传统手工艺品，以其精湛的工艺和精美的装饰而闻名。',
+                    features: ['手工锻造', '精美装饰', '锋利耐用', '收藏价值'],
+                    history: '英吉沙小刀的制作技艺已有数百年历史，是维吾尔族手工艺的代表。',
+                    info: {
+                        '产地': '英吉沙县',
+                        '材质': '优质钢材',
+                        '价格': '100-1000元'
+                    }
+                },
+                '2': {
+                    title: '手工地毯',
+                    breadcrumb: '工艺珍品 > 地毯',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20handmade%20carpet&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Persian%20carpet&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20carpet%20workshop&image_size=landscape_16_9'
+                    ],
+                    intro: '新疆手工地毯以其精美的图案和精湛的工艺而闻名，是家居装饰和收藏的佳品。',
+                    features: ['手工编织', '精美图案', '天然染料', '经久耐用'],
+                    history: '新疆地毯编织技艺已有千年历史，是丝路文化交流的重要成果。',
+                    info: {
+                        '材质': '羊毛',
+                        '工艺': '手工编织',
+                        '价格': '500-5000元'
+                    }
+                },
+                '3': {
+                    title: '艾德莱斯丝巾',
+                    breadcrumb: '工艺珍品 > 丝绸',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Adras%20silk%20scarf&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20Ikat%20silk%20scarf&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20silk%20product&image_size=landscape_16_9'
+                    ],
+                    intro: '艾德莱斯丝巾以其独特的扎染工艺和绚丽的色彩而闻名，是新疆特色手工艺品。',
+                    features: ['扎染工艺', '色彩绚丽', '轻薄柔软', '文化特色'],
+                    history: '艾德莱斯丝绸的制作技艺已有2000多年历史，是国家级非物质文化遗产。',
+                    info: {
+                        '材质': '丝绸',
+                        '工艺': '扎经染色',
+                        '价格': '100-500元'
+                    }
+                },
+                '4': {
+                    title: '花帽',
+                    breadcrumb: '工艺珍品 > 服饰',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20traditional%20hat&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=embroidered%20cap%20colorful&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20traditional%20cap&image_size=landscape_16_9'
+                    ],
+                    intro: '花帽是维吾尔族传统头饰，以其精美的刺绣和独特的造型而闻名。',
+                    features: ['手工刺绣', '色彩鲜艳', '图案多样', '民族特色'],
+                    history: '花帽的制作技艺已有数百年历史，是维吾尔族手工艺的瑰宝。',
+                    info: {
+                        '材质': '丝绸、棉',
+                        '工艺': '手工刺绣',
+                        '价格': '50-200元'
+                    }
+                },
+                '5': {
+                    title: '土陶器皿',
+                    breadcrumb: '工艺珍品 > 陶器',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20traditional%20pottery%20vase&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=handmade%20clay%20pottery&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20pottery%20art&image_size=landscape_16_9'
+                    ],
+                    intro: '喀什土陶器皿以其质朴的风格和实用的功能而受到喜爱，是传统手工艺的代表。',
+                    features: ['手工制作', '质朴美观', '实用耐用', '传统工艺'],
+                    history: '喀什土陶烧制技艺已有千年历史，是丝路文化的重要组成部分。',
+                    info: {
+                        '材质': '本地粘土',
+                        '工艺': '手工捏制、烧制',
+                        '价格': '50-300元'
+                    }
+                },
+                '6': {
+                    title: '木雕工艺品',
+                    breadcrumb: '工艺珍品 > 木雕',
+                    images: [
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Uyghur%20wood%20carving&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20wood%20craft&image_size=landscape_16_9',
+                        'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Kashgar%20wood%20art&image_size=landscape_16_9'
+                    ],
+                    intro: '喀什木雕工艺品以其精美的雕刻和独特的风格而闻名，是传统手工艺的重要组成部分。',
+                    features: ['精雕细琢', '图案精美', '天然木材', '艺术价值'],
+                    history: '木雕工艺在喀什有着悠久的历史，常用于建筑装饰和家具制作。',
+                    info: {
+                        '材质': '核桃木、桑木',
+                        '工艺': '手工雕刻',
+                        '价格': '200-2000元'
+                    }
+                }
+            }
+        };
+
+        function getParam(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        function loadDetail() {
+            const category = getParam('category');
+            const id = getParam('id') || getParam('item');
+            
+            if (!category || !id || !detailData[category] || !detailData[category][id]) {
+                document.getElementById('detail-title').textContent = '内容未找到';
+                document.getElementById('detail-info').innerHTML = '<p>抱歉，您访问的内容不存在。</p>';
+                return;
+            }
+
+            const data = detailData[category][id];
+            
+            document.getElementById('detail-title').textContent = data.title;
+            document.getElementById('detail-breadcrumb').textContent = data.breadcrumb;
+            
+            document.getElementById('slide-1').src = data.images[0];
+            document.getElementById('slide-2').src = data.images[1];
+            document.getElementById('slide-3').src = data.images[2];
+            
+            document.getElementById('detail-info').innerHTML = `
+                <h2>简介</h2>
+                <p>${data.intro}</p>
+                <h2>特色</h2>
+                <ul>
+                    ${data.features.map(f => `<li>${f}</li>`).join('')}
+                </ul>
+                <h2>历史渊源</h2>
+                <p>${data.history}</p>
+            `;
+            
+            let infoHtml = '<h3>基本信息</h3>';
+            for (const [key, value] of Object.entries(data.info)) {
+                infoHtml += `
+                    <div class="info-row">
+                        <span class="info-label">${key}</span>
+                        <span class="info-value">${value}</span>
+                    </div>
+                `;
+            }
+            document.getElementById('detail-card').innerHTML = infoHtml;
+        }
+
+        let currentSlide = 0;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const indicators = document.querySelectorAll('.indicator');
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+            slides[n].classList.add('active');
+            indicators[n].classList.add('active');
+            currentSlide = n;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % 3;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + 3) % 3;
+            showSlide(currentSlide);
+        }
+
+        function goToSlide(n) {
+            showSlide(n);
+        }
+
+        function openModal(modalType) {
+            document.getElementById(`modal-${modalType}`).style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function toggleFavorite() {
+            const btn = document.getElementById('favorite-btn');
+            if (btn.classList.contains('favorited')) {
+                btn.classList.remove('favorited');
+                btn.innerHTML = '<span>收藏</span>';
+                alert('已取消收藏');
+            } else {
+                btn.classList.add('favorited');
+                btn.innerHTML = '<span>已收藏</span>';
+                alert('收藏成功');
+            }
+        }
+
+        function openShare() {
+            alert('分享功能即将上线！');
+        }
+
+        document.addEventListener('DOMContentLoaded', loadDetail);
+    </script>
+</body>
+</html>

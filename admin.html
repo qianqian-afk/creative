@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理者面板 - 喀什漫游</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .admin-page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        .admin-header h1 {
+            color: #A45D2E;
+        }
+        .admin-nav {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .admin-nav button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            background: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 1rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .admin-nav button.active {
+            background: #B4653A;
+            color: white;
+        }
+        .admin-nav button:hover:not(.active) {
+            background: #f5f5f5;
+        }
+        .admin-section {
+            display: none;
+        }
+        .admin-section.active {
+            display: block;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .stat-card h3 {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        .stat-card .stat-value {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #A45D2E;
+        }
+        .consult-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .consult-table th,
+        .consult-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        .consult-table th {
+            background: #f9f9f9;
+            font-weight: 600;
+            color: #666;
+        }
+        .consult-table tr:hover {
+            background: #fafafa;
+        }
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .status-replied {
+            background: #d4edda;
+            color: #155724;
+        }
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-right: 0.5rem;
+        }
+        .action-btn.reply {
+            background: #B4653A;
+            color: white;
+        }
+        .action-btn.delete {
+            background: #dc3545;
+            color: white;
+        }
+        .content-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+        .content-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .content-card h4 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        .content-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .content-card .category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #f5f5f5;
+            color: #666;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        .reply-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .reply-modal.active {
+            display: flex;
+        }
+        .reply-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+        }
+        .reply-content h3 {
+            margin-bottom: 1.5rem;
+            color: #A45D2E;
+        }
+        .reply-content textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            resize: vertical;
+            min-height: 150px;
+            margin-bottom: 1rem;
+        }
+        .reply-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+        .logout-btn {
+            background: #666;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .logout-btn:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">喀什漫游</a>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li><a href="impression.html">印象喀什</a></li>
+                <li><a href="products.html">工艺珍品</a></li>
+                <li><a href="profile.html">我的喀什</a></li>
+            </ul>
+            <button class="logout-btn" onclick="logout()">退出登录</button>
+        </div>
+    </nav>
+
+    <main class="admin-page">
+        <div class="admin-header">
+            <h1>管理者面板</h1>
+            <span style="color: #666;">欢迎，管理员</span>
+        </div>
+
+        <div class="admin-nav">
+            <button class="active" onclick="showSection('dashboard')">仪表盘</button>
+            <button onclick="showSection('consults')">咨询管理</button>
+            <button onclick="showSection('contents')">内容管理</button>
+            <button onclick="showSection('users')">用户管理</button>
+        </div>
+
+        <div id="dashboard" class="admin-section active">
+            <h2>数据概览</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>总咨询数</h3>
+                    <div class="stat-value">12</div>
+                </div>
+                <div class="stat-card">
+                    <h3>待回复</h3>
+                    <div class="stat-value">5</div>
+                </div>
+                <div class="stat-card">
+                    <h3>已回复</h3>
+                    <div class="stat-value">7</div>
+                </div>
+                <div class="stat-card">
+                    <h3>总用户数</h3>
+                    <div class="stat-value">89</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="consults" class="admin-section">
+            <h2>咨询管理</h2>
+            <table class="consult-table">
+                <thead>
+                    <tr>
+                        <th>咨询主题</th>
+                        <th>咨询内容</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>手工艺相关</td>
+                        <td>您好，请问这款小刀的材质是什么？</td>
+                        <td><span class="status-badge status-pending">待回复</span></td>
+                        <td>
+                            <button class="action-btn reply" onclick="openReplyModal(this)">回复</button>
+                            <button class="action-btn delete" onclick="deleteConsult(this)">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>美食相关</td>
+                        <td>拉条子的做法可以详细介绍一下吗？</td>
+                        <td><span class="status-badge status-pending">待回复</span></td>
+                        <td>
+                            <button class="action-btn reply" onclick="openReplyModal(this)">回复</button>
+                            <button class="action-btn delete" onclick="deleteConsult(this)">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>建筑相关</td>
+                        <td>艾提尕尔清真寺的开放时间是什么时候？</td>
+                        <td><span class="status-badge status-replied">已回复</span></td>
+                        <td>
+                            <button class="action-btn reply" onclick="openReplyModal(this)">查看回复</button>
+                            <button class="action-btn delete" onclick="deleteConsult(this)">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>服饰相关</td>
+                        <td>艾德莱斯绸有哪些颜色？</td>
+                        <td><span class="status-badge status-replied">已回复</span></td>
+                        <td>
+                            <button class="action-btn reply" onclick="openReplyModal(this)">查看回复</button>
+                            <button class="action-btn delete" onclick="deleteConsult(this)">删除</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="contents" class="admin-section">
+            <h2>内容管理</h2>
+            <div class="content-list">
+                <div class="content-card">
+                    <h4>木结构密肋式平房</h4>
+                    <p>传统民居建筑介绍</p>
+                    <span class="category">建筑之美</span>
+                </div>
+                <div class="content-card">
+                    <h4>艾提尕尔清真寺</h4>
+                    <p>清真寺建筑介绍</p>
+                    <span class="category">建筑之美</span>
+                </div>
+                <div class="content-card">
+                    <h4>烤包子</h4>
+                    <p>传统美食介绍</p>
+                    <span class="category">舌尖喀什</span>
+                </div>
+                <div class="content-card">
+                    <h4>艾德莱斯绸</h4>
+                    <p>传统服饰介绍</p>
+                    <span class="category">服饰艺术</span>
+                </div>
+                <div class="content-card">
+                    <h4>都塔尔</h4>
+                    <p>传统乐器介绍</p>
+                    <span class="category">丝路回响</span>
+                </div>
+                <div class="content-card">
+                    <h4>英吉沙小刀</h4>
+                    <p>传统手工艺介绍</p>
+                    <span class="category">非遗传承</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="users" class="admin-section">
+            <h2>用户管理</h2>
+            <table class="consult-table">
+                <thead>
+                    <tr>
+                        <th>用户名</th>
+                        <th>邮箱</th>
+                        <th>注册时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>游客A</td>
+                        <td>user1@example.com</td>
+                        <td>2024-01-15</td>
+                        <td>
+                            <button class="action-btn delete" onclick="deleteUser(this)">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>游客B</td>
+                        <td>user2@example.com</td>
+                        <td>2024-01-20</td>
+                        <td>
+                            <button class="action-btn delete" onclick="deleteUser(this)">删除</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>游客C</td>
+                        <td>user3@example.com</td>
+                        <td>2024-02-01</td>
+                        <td>
+                            <button class="action-btn delete" onclick="deleteUser(this)">删除</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <div id="reply-modal" class="reply-modal">
+        <div class="reply-content">
+            <h3>回复咨询</h3>
+            <textarea id="reply-content" placeholder="请输入回复内容..."></textarea>
+            <div class="reply-actions">
+                <button class="btn btn-outline" onclick="closeReplyModal()">取消</button>
+                <button class="btn btn-primary" onclick="submitReply()">提交回复</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('.admin-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.admin-nav button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function openReplyModal(element) {
+            document.getElementById('reply-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeReplyModal() {
+            document.getElementById('reply-modal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            document.getElementById('reply-content').value = '';
+        }
+
+        function submitReply() {
+            const reply = document.getElementById('reply-content').value;
+            if (!reply.trim()) {
+                alert('请输入回复内容');
+                return;
+            }
+            closeReplyModal();
+            alert('回复成功！');
+        }
+
+        function deleteConsult(element) {
+            if (confirm('确定要删除这条咨询吗？')) {
+                element.closest('tr').remove();
+                alert('删除成功！');
+            }
+        }
+
+        function deleteUser(element) {
+            if (confirm('确定要删除这个用户吗？')) {
+                element.closest('tr').remove();
+                alert('删除成功！');
+            }
+        }
+
+        function logout() {
+            if (confirm('确定要退出管理员模式吗？')) {
+                window.location.href = 'profile.html';
+            }
+        }
+
+        document.getElementById('reply-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('reply-modal')) {
+                closeReplyModal();
+            }
+        });
+    </script>
+</body>
+</html>
